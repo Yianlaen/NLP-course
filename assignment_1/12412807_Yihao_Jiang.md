@@ -68,24 +68,17 @@ For example, multilingual BERT uses language sampling probabilities $q_l = p_l^{
 
 ### (1)
 
+I checked the 4 files in the linked folder, and found `modeling_gpt_oss.py` was a generated code for actual use.
 
+On line 422 there is a class `GptOssModel` and we can find `GptOssDecoderLayer` in it which is on line 338. In it we can find `GptOssMLP` on line 134 and `GptOssRMSNorm` on line 48. These are the locations of codes.
+
+The MLP module consists of a router `GptOssTopKRouter` on line 117 and expert networks `GptOssExperts` on line 69. The router uses a softmax function as activation on line 129. The expert networks use something like SwiGLU as activation on line 82.
 
 ## Appendix A: Q1(1) demonstration code
 
 Source file: `q1_demo.py`.
 
 ```python
-"""Q1(1): byte-level BPE, using the local MinBPE repository.
-
-Training: split text, start with UTF-8 bytes, repeatedly merge the most
-frequent adjacent pair inside chunks. Encoding applies learned merge ranks.
-Source locations (relative to minbpe/minbpe/):
-  base.py:13,25       get_stats(), merge(): count pairs and replace them.
-  regex.py:19,36     GPT-4 split pattern, RegexTokenizer.train().
-  regex.py:92,111    _encode_chunk(), encode_ordinary(): ranked merges.
-  gpt4.py:29,60,81   recover_merges(), __init__(), _encode_chunk().
-"""
-
 import sys
 from pathlib import Path
 
