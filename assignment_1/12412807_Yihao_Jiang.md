@@ -26,7 +26,7 @@ merge 6/6: (49, 50) -> 261 (b'12') had 2 occurrences
 
 Here, before applying BPE, the text is split into chunks using a regex pattern from `minbpe/regex.py:19`. This can prevent tokens of different types (words, numbers, etc.) from being merged and can also speed up training and inference.
 
-This training session uses 256 + 6 tokens; that is, six merges will occur unless training is stopped early. All six merges occur.
+The example starts with 256 byte tokens and learns six new tokens. It first merges `a` and `n` because this pair occurs most often, then builds up `banana` through further merges. It also learns ` banana` with a leading space and `12` from the repeated digits.
 
 Then, using `RegexTokenizer._encode_chunk()` from `minbpe/regex.py:92` and `GPT4Tokenizer._encode_chunk()` from `minbpe/gpt4.py:81`, the prediction results are as follows:
 
@@ -110,6 +110,24 @@ flowchart TD
         S --> ADD["Add to residual stream"]
     end
 ```
+
+## Q3
+
+I think EAGLE-3 is under the category of speculative decoding, so I will explain it first.
+
+Speculative decoding in sequential models means using a draft model to propose a token suffix and using the target model to check it. This increases the total computation, but it "reduces memory accesses and uses spare computational capacity during memory-bound decoding", says the paper, and is thus faster.
+
+The proposed suffix is checked per token. For one token, say the draft distribution is $q$ and the target distribution is $p$, a proposed token $x$ is accepted with probability $\min(1,p(x)/q(x))$. At the first rejection, a replacement is sampled from $r(x)=\max(0,p(x)-q(x))/\sum_y\max(0,p(y)-q(y))$, and later draft tokens are discarded. These tricks will preserve the token distribution of the target model for every position.
+
+EAGLE-3 proposes a token tree of possible suffixes instead of a new suffix. For a token tree, a traversal with any order and proper probability calculation can still preserve the target model's distribution.
+
+EAGLE-3's draft model has one Transformer decoder layer and an LM head. In the process of drafting new tokens, its input vectors for tokens are built from their own embeddings and auxiliary vectors of the previous tokens. If the previous token is from the target model, the vector will be the concatenation of hidden states picked from the target model, passed through an FC layer to compress its dimensions. If the previous token is predicted by the draft model, it will just be the draft model's output vector. The decoder produces a new intermediate vector, which the LM head converts into next-token probabilities. The sampled token's embedding and this intermediate vector are then used for the next drafting step.
+
+To train the draft model, the target is frozen and the draft learns to match its next-token distributions. The loss is cross-entropy between the target's and the draft's next-token distributions, applied at each simulated drafting step. So hidden states are not used as training targets.
+
+A tree attention mask lets each token attend only to the shared prefix, its ancestors and itself, so the target can check all branches in parallel without mixing their contexts. They are also used in training.
+
+For the interaction with LLMs, I read the paper, and when I have questions, I ask Codex. I also let Codex to check the code for concrete implementation and check errors in my work. About prompting, I let it grab the paper and the code repository, and prepare to answer my questions about it.
 
 ## Appendix A: Q1(1) demonstration code
 
