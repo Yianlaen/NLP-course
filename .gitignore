@@ -16,3 +16,7 @@ assignment_1/q3_research/
 /assignment_2/*.zip
 /assignment_2/*.tar.gz
 /assignment_2/ppo_checkpoints/
+
+# Assignment 3 handout and generated report
+/assignment_3/archive/assignment_3.pdf
+/assignment_3/12412807_Yihao_Jiang.pdf
