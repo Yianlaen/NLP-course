@@ -17,6 +17,9 @@ assignment_1/q3_research/
 /assignment_2/*.tar.gz
 /assignment_2/ppo_checkpoints/
 
-# Assignment 3 handout and generated report
+# Assignment 3 handout, submission files and training artifacts
 /assignment_3/archive/assignment_3.pdf
 /assignment_3/12412807_Yihao_Jiang.pdf
+/assignment_3/*.zip
+/assignment_3/data/dapo_math_en*.jsonl
+/assignment_3/outputs/
