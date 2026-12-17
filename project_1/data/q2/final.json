@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "selection": [
+    "sft/epoch-2",
+    "dpo/epoch-1"
+  ],
+  "adapter_sha256": {
+    "adapter_config.json": "128616a8cc0500c07f6c856a29c06371944475d2342b7fac59f5402026369dfd",
+    "adapter_model.safetensors": "235c99cd36f2ab6789fd6889648938e8f6f42f08680a085d3ca4b1781b26ca62"
+  },
+  "thinking": false
+}

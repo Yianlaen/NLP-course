@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "stage": "dpo",
+  "seed": 42,
+  "lr": 5e-06,
+  "epochs": 1,
+  "batch": 8,
+  "train": 450,
+  "valid": 50,
+  "parameters": 30474240,
+  "device": "NVIDIA GeForce RTX 4070 Ti",
+  "beta": 0.1,
+  "adapter": "sft/epoch-2"
+}

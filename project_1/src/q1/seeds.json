@@ -1,0 +1,202 @@
+[
+  {
+    "id": "consistency",
+    "subject": "linear_algebra",
+    "topic": "方程组有无解",
+    "source": "https://github.com/QBobWatson/gt-linalg/blob/224734d7be7ff0c4a8adb3a206356ea122112f33/row-reduction.xml#L1018-L1031",
+    "fact": "增广矩阵化为阶梯形后，若增广列是主元列，方程组无解。",
+    "misconception": "看到系数全零的一行就判无解，忽略等号右侧。",
+    "example": "两次消元分别得到末行 [0,0 | 0] 和 [0,0 | 3]。哪一行足以判定无解？",
+    "answer": "只有第二行。第一行表示 0=0，第二行要求 0=3。"
+  },
+  {
+    "id": "dependence",
+    "subject": "linear_algebra",
+    "topic": "线性相关",
+    "source": "https://github.com/QBobWatson/gt-linalg/blob/224734d7be7ff0c4a8adb3a206356ea122112f33/linindep.xml#L102-L121",
+    "fact": "一组向量线性相关，当且仅当存在不全为零的系数，使其线性组合等于零向量。",
+    "misconception": "以为任意两向量都不成比例就能保证整组线性无关。",
+    "example": "u=(1,0)，v=(0,1)，w=(2,3)。三者两两不成比例，整组线性无关吗？",
+    "answer": "线性相关，因为 2u+3v−w=0，且系数不全为零。"
+  },
+  {
+    "id": "column_basis",
+    "subject": "linear_algebra",
+    "topic": "主元列与列空间",
+    "source": "https://github.com/QBobWatson/gt-linalg/blob/224734d7be7ff0c4a8adb3a206356ea122112f33/linindep.xml#L755-L764",
+    "fact": "按阶梯形矩阵的主元位置选取原矩阵的列，它们线性无关且张成原来的列空间。",
+    "misconception": "直接把消元后的主元列当作原列空间的基。",
+    "example": "A 的两列为 (1,2) 和 (2,4)，行最简形的第一列是 (1,0)。该选哪个向量作为原列空间的基？",
+    "answer": "可选原矩阵的第一列 (1,2)。第二列是它的两倍，(1,0) 不在原列空间中。"
+  },
+  {
+    "id": "subspace",
+    "subject": "linear_algebra",
+    "topic": "子空间判定",
+    "source": "https://github.com/QBobWatson/gt-linalg/blob/224734d7be7ff0c4a8adb3a206356ea122112f33/subspaces.xml#L74-L86",
+    "fact": "实向量空间的子空间包含零向量，并对加法和实数乘法封闭。",
+    "misconception": "只检查是否含有零向量。",
+    "example": "平面内两条坐标轴的并集是子空间吗？",
+    "answer": "不是。(1,0) 和 (0,1) 都在集合中，它们的和 (1,1) 却不在。"
+  },
+  {
+    "id": "nullity",
+    "subject": "linear_algebra",
+    "topic": "秩与零空间维数",
+    "source": "https://github.com/QBobWatson/gt-linalg/blob/224734d7be7ff0c4a8adb3a206356ea122112f33/rank-thm.xml#L228-L237",
+    "fact": "矩阵的秩与零空间维数之和等于列数。",
+    "misconception": "用行数减去秩来计算零空间维数。",
+    "example": "一个 3×5 矩阵的秩为 2，齐次方程组有几个自由变量？",
+    "answer": "有 5−2=3 个。矩阵有五列，即五个未知数，其中两个是主变量。"
+  },
+  {
+    "id": "product_shape",
+    "subject": "linear_algebra",
+    "topic": "矩阵乘积的形状",
+    "source": "https://github.com/QBobWatson/gt-linalg/blob/224734d7be7ff0c4a8adb3a206356ea122112f33/matrix-mult.xml#L331-L343",
+    "fact": "若 A 为 m×n，B 为 n×p，则 AB 为 m×p，第 j 列是 A 乘以 B 的第 j 列。",
+    "misconception": "认为 AB 有定义就必然能计算 BA。",
+    "example": "A 为 2×3，B 为 3×4。AB 和 BA 各是什么形状？",
+    "answer": "AB 为 2×4。BA 的内维分别是 4 和 2，乘积无定义。"
+  },
+  {
+    "id": "composition",
+    "subject": "linear_algebra",
+    "topic": "线性变换的复合顺序",
+    "source": "https://github.com/QBobWatson/gt-linalg/blob/224734d7be7ff0c4a8adb3a206356ea122112f33/matrix-mult.xml#L597-L603",
+    "fact": "使用列向量时，ABx 表示先对 x 作用 B，再作用 A。",
+    "misconception": "按从左到右的顺序把 AB 作用于列向量。",
+    "example": "A 把第一坐标加倍，B 交换两个坐标。对列向量 x=(1,3)，比较 ABx 和 BAx。",
+    "answer": "ABx=(6,1)，BAx=(3,2)。先交换再加倍，与先加倍再交换的结果不同。"
+  },
+  {
+    "id": "det_product",
+    "subject": "linear_algebra",
+    "topic": "行列式的乘法性质",
+    "source": "https://github.com/QBobWatson/gt-linalg/blob/224734d7be7ff0c4a8adb3a206356ea122112f33/determinant-definitions-properties.xml#L595-L604",
+    "fact": "同阶方阵满足 det(AB)=det(A)det(B)。",
+    "misconception": "从 det(AB)=det(BA) 反推 AB=BA。",
+    "example": "A 是对角元为 2、1 的二阶对角矩阵，B 是交换两个坐标的矩阵。两种乘积的行列式相等吗？乘积本身呢？",
+    "answer": "两者的行列式都是 −2。但对 (1,0) 作用后，AB 给出 (0,1)，BA 给出 (0,2)，故矩阵不同。"
+  },
+  {
+    "id": "eigenspace",
+    "subject": "linear_algebra",
+    "topic": "特征空间与零向量",
+    "source": "https://github.com/QBobWatson/gt-linalg/blob/224734d7be7ff0c4a8adb3a206356ea122112f33/eigenvectors.xml#L633-L645",
+    "fact": "对应特征值 λ 的特征空间是 (A−λI)v=0 的解空间。它包含零向量，特征向量本身必须非零。",
+    "misconception": "把特征空间中的每个向量都称为特征向量。",
+    "example": "A 是对角元为 4、1 的二阶对角矩阵。写出特征值 4 对应的特征空间，指出其中哪些是特征向量。",
+    "answer": "特征空间是所有 (t,0) 的集合，其中 t 为实数。只有 t≠0 时才是特征向量。"
+  },
+  {
+    "id": "projection",
+    "subject": "linear_algebra",
+    "topic": "正交投影",
+    "source": "https://github.com/QBobWatson/gt-linalg/blob/224734d7be7ff0c4a8adb3a206356ea122112f33/projections.xml#L104-L114",
+    "fact": "向量 x 在子空间 W 上的正交投影 p 属于 W，并且残差 x−p 与 W 正交。",
+    "misconception": "只验证候选向量在子空间内，遗漏残差的方向。",
+    "example": "把 (3,1) 投影到由 (1,1) 张成的直线上。候选点 (1,1) 和 (2,2) 哪个正确？",
+    "answer": "(2,2) 正确。残差 (1,−1) 与方向向量点积为 0，另一个候选点对应的残差 (2,0) 不满足。"
+  },
+  {
+    "id": "median",
+    "subject": "probability_statistics",
+    "topic": "中位数",
+    "source": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_summarizing_data/TeX/ch_summarizing_data.tex#L857-L863",
+    "fact": "先给数值排序。奇数个数取中间值，偶数个数取中间两项的平均值。",
+    "misconception": "直接用输入顺序中间的两项求平均。",
+    "example": "数据为 15、2、3、7，中位数是多少？",
+    "answer": "排序得到 2、3、7、15，中位数为 (3+7)/2=5。"
+  },
+  {
+    "id": "union",
+    "subject": "probability_statistics",
+    "topic": "事件的并",
+    "source": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_probability/TeX/ch_probability.tex#L329-L336",
+    "fact": "P(A∪B)=P(A)+P(B)−P(A∩B)。交集部分在前两项中被计算了两次。",
+    "misconception": "无论事件是否互斥都直接相加。",
+    "example": "50 名学生中 26 人选了 A，21 人选了 B，其中 8 人两门都选。随机抽一人，至少选一门的概率是多少？",
+    "answer": "满足条件的有 26+21−8=39 人，概率为 39/50。"
+  },
+  {
+    "id": "independence",
+    "subject": "probability_statistics",
+    "topic": "独立与互斥",
+    "source": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_probability/TeX/ch_probability.tex#L582-L597",
+    "fact": "事件 A、B 独立时，P(A∩B)=P(A)P(B)。两个概率均为正的互斥事件不满足该等式。",
+    "misconception": "把不能同时发生理解为相互独立。",
+    "example": "掷一次公平六面骰子，A 表示掷出 1，B 表示掷出 2。A、B 独立吗？",
+    "answer": "不独立。交集概率为 0，边缘概率的乘积为 1/36。"
+  },
+  {
+    "id": "conditional",
+    "subject": "probability_statistics",
+    "topic": "条件概率",
+    "source": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_probability/TeX/ch_probability.tex#L1058-L1064",
+    "fact": "当 P(B)>0 时，P(A|B)=P(A∩B)/P(B)。条件 B 决定了计算比例的范围。",
+    "misconception": "把条件后的分母仍取为全体人数，或用 A 的人数。",
+    "example": "40 人中 18 人参加合唱团，12 人参加棋社，6 人同时参加。随机选一人，已知属于棋社，求其参加合唱团的概率。",
+    "answer": "棋社 12 人里有 6 人参加合唱团，所以是 6/12=1/2。6/40 是同时参加两个社团的概率。"
+  },
+  {
+    "id": "bayes",
+    "subject": "probability_statistics",
+    "topic": "贝叶斯公式与先验概率",
+    "source": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_probability/TeX/ch_probability.tex#L1519-L1530",
+    "fact": "若各来源构成划分且概率均为正，观察到概率为正的事件 B 后，来源 i 的后验概率等于 P(B|Aᵢ)P(Aᵢ) 除以所有来源对应乘积之和。",
+    "misconception": "用某来源产生该结果的概率代替观察到结果后属于该来源的概率。",
+    "example": "按 1:3 的概率比选择甲、乙两盒，再随机抽球。甲盒红球占 80%，乙盒占 20%。已抽到红球，来自甲盒的概率是多少？",
+    "answer": "甲、乙贡献的红球概率分别是 0.25×0.8=0.20 和 0.75×0.2=0.15，后验概率为 0.20/0.35=4/7。"
+  },
+  {
+    "id": "expectation",
+    "subject": "probability_statistics",
+    "topic": "离散随机变量的期望",
+    "source": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_probability/TeX/ch_probability.tex#L1805-L1814",
+    "fact": "有限离散分布的期望是各个取值按其概率加权的和。",
+    "misconception": "把不同取值直接做算术平均，忽略它们出现的概率。",
+    "example": "奖励为 0、4、10 分的概率分别为 0.5、0.3、0.2，平均每次获得多少分？",
+    "answer": "期望为 0×0.5+4×0.3+10×0.2=3.2 分。"
+  },
+  {
+    "id": "z_score",
+    "subject": "probability_statistics",
+    "topic": "标准分数",
+    "source": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_distributions/TeX/ch_distributions.tex#L219-L228",
+    "fact": "标准差 σ>0 时，z=(x−μ)/σ。符号表示方向，绝对值表示相距几个标准差。",
+    "misconception": "用方差作分母，或只保留偏差的绝对值。",
+    "example": "某测验平均分为 70，方差为 25。考 60 分对应的标准分数是多少？",
+    "answer": "标准差为 5，z=(60−70)/5=−2，即低于平均分两个标准差。"
+  },
+  {
+    "id": "binomial",
+    "subject": "probability_statistics",
+    "topic": "二项分布的适用条件",
+    "source": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_distributions/TeX/ch_distributions.tex#L1470-L1478",
+    "fact": "在固定次数、相互独立、每次只有成功和失败两类且成功概率相同的试验中，成功次数服从二项分布。",
+    "misconception": "只要每次能分成成功和失败，就把成功次数当作二项变量。",
+    "example": "袋里有 3 个蓝球和 2 个白球，不放回地抽两次，蓝球数能否按 n=2、p=3/5 的二项分布计算？",
+    "answer": "不能。若第一次是蓝球，第二次抽蓝球的概率降为 2/4，两次结果不独立。"
+  },
+  {
+    "id": "confidence",
+    "subject": "probability_statistics",
+    "topic": "比例估计的置信区间",
+    "source": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_foundations_for_inf/TeX/ch_foundations_for_inf.tex#L1026-L1037",
+    "fact": "比例估计的抽样分布可用正态分布近似时，常用的近似 95% 置信区间为估计值加减 1.96 倍标准误。",
+    "misconception": "把标准误直接当作 95% 区间的半宽。",
+    "example": "已知样本比例为 0.60，标准误为 0.02，满足正态近似条件。求近似 95% 置信区间。",
+    "answer": "半宽为 1.96×0.02=0.0392，区间为 [0.5608,0.6392]。"
+  },
+  {
+    "id": "p_value",
+    "subject": "probability_statistics",
+    "topic": "p 值的含义",
+    "source": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_foundations_for_inf/TeX/ch_foundations_for_inf.tex#L2130-L2137",
+    "fact": "在原假设及检验所需的模型假设成立时，p 值是按备择假设所指定的方向，得到至少与观察结果一样极端的统计量的概率。",
+    "misconception": "把 p 值解释为看到数据后原假设为真的概率。",
+    "example": "同学说 p=0.03 意味着原假设有 3% 的概率成立。他把什么弄反了？",
+    "answer": "计算 p 值时先假设原假设成立，再算出现当前或更极端结果的概率。它没有给出观察数据后原假设成立的概率。"
+  }
+]

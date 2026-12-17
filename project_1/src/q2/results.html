@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3.5-4B · 教学微调结果</title>
+<style>
+body{background:#f6f7f3;margin:0;color:#1b312e;font:15px/1.65 system-ui,sans-serif}
+main{width:min(1120px,92vw);margin:32px auto}
+h1{font-size:clamp(24px,4vw,36px);margin:4px 0 10px}
+h2{font-size:18px;margin:0 0 15px}p{margin:7px 0}
+section{background:#fffefa;padding:24px;border:1px solid #d7e0d8;border-radius:18px;margin-top:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+small,.dim{color:#536962;font-size:13px}
+.bar{background:#e7eee7;height:13px;border-radius:4px;overflow:hidden}
+.bar div{height:100%;background:#28745f}
+.detail{display:flex;justify-content:space-between;gap:12px;margin:12px 0 4px}
+.eyebrow{font-size:13px;color:#226c58;letter-spacing:.12em;font-weight:700}
+select{font:inherit;max-width:100%;padding:7px 11px;color:#135947;background:#fff;border:1px solid #acc7b9;border-radius:8px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.controls label{color:#38534a;cursor:pointer}input{accent-color:#28745f;vertical-align:middle}
+.comparison.expanded{grid-template-columns:repeat(3,minmax(0,1fr))}
+.comparison>div{min-width:0} .comparison>div+div{border-left:1px solid #d7e0d8;padding-left:16px}
+#prompt,.answer{white-space:pre-wrap;overflow-wrap:anywhere}
+#prompt{background:#edf3ed;padding:15px 18px;border-radius:12px;margin-top:20px}
+.answer{padding:16px 0}
+.tag{font-weight:650;color:#1d644f;margin-top:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 10px;align-items:baseline}
+.tag small{font-weight:400}
+.limit{color:#963d1d;font-weight:600;margin-bottom:15px}
+details{border-top:1px solid #d7e0d8;padding-top:12px}summary{cursor:pointer;color:#226c58}
+@media(max-width:900px){.comparison.expanded{display:block}.comparison.expanded>div+div{border:0;border-top:1px solid #d7e0d8;padding:0}}
+@media(max-width:690px){.row{display:block}section{padding:17px}.comparison>div+div{border:0;border-top:1px solid #d7e0d8;padding:0}}
+</style>
+<main>
+<div class="eyebrow">Q2　/　NLP PROJECT　01</div>
+<h1>Qwen3.5-4B 教学微调记录</h1>
+<p class="dim">RTX 4070 Ti　·　BF16 LoRA　·　30,474,240 个可训练参数　·　完全离线</p>
+<section>
+<h2>同一问题，微调前后</h2>
+<div class="controls">
+<select id="example" aria-label="选择示例"></select>
+<label><input type="checkbox" id="show-sft"> 同时显示 SFT 中间结果</label>
+</div>
+<div id="prompt"></div>
+<div class="row comparison" id="comparison" aria-live="polite">
+<div><div class="tag">Base · 微调前<small id="base-count"></small></div><div class="answer" id="base"></div><div class="limit" id="base-limit" hidden></div></div>
+<div id="sft-column" hidden><div class="tag">SFT · 第 2 轮<small id="sft-count"></small></div><div class="answer" id="sft"></div><div class="limit" id="sft-limit" hidden></div></div>
+<div><div class="tag">Trained · SFT + DPO<small id="dpo-count"></small></div><div class="answer" id="dpo"></div><div class="limit" id="dpo-limit" hidden></div></div>
+</div>
+<details><summary>查看核对标准</summary><p id="check"></p></details>
+</section>
+<p class="dim">Base 为本次微调前的 Qwen3.5-4B 后训练版。所有模型使用相同的对话，关闭思考模式，贪心解码，最多生成 256 个 token。核对标准未传给模型。</p>
+<div class="row">
+<section><h2>第一阶段　SFT 验证损失</h2>
+<div id="loss"></div><p id="pick"></p>
+<small>100 条留出对话，按回答 token 加权。数值越低，模型对参考答案的预测越好。</small></section>
+<section><h2>第二阶段　DPO 验证损失</h2>
+<div id="prefs"></div><p id="wins"></p>
+<small>以选定的 SFT 模型为基准。偏好变化衡量模型给一对现成回答的相对概率，答题正确性需要另外检查。</small>
+</section>
+</div>
+<script>
+const runs=/*RECORDS*/[];
+const select=id=>document.getElementById(id);
+const label={denominator:"条件概率 · 纠错",hint:"秩与零空间维数 · 提示",concept:"相关与独立 · 反例",solution:"线性无关 · 消元",quiz:"标准误 · 出题",calculus:"链式法则 · 提示"};
+const sft=runs.sft.metrics.filter(m=>m.event==="validation");
+const dpo=runs.dpo.metrics.filter(m=>["reference","validation"].includes(m.event));
+function chart(container,title,value,ratio) {
+ const item=document.createElement('div');item.className="detail";
+ const left=document.createElement('span');left.textContent=title;
+ const right=document.createElement('b');right.textContent=value;
+ item.append(left,right);
+ const bg=document.createElement('div');bg.className="bar";
+ const bar=document.createElement('div');bar.style.width=100*ratio+"%";bg.append(bar);
+ select(container).append(item,bg);
+}
+for (const [data,id] of [[sft,"loss"],[dpo,"prefs"]]) {
+ const max=Math.max(...data.map(row=>row.loss));
+ for (const row of data) chart(id,row.epoch?"第 "+row.epoch+" 轮":"训练前",row.loss.toFixed(4),row.loss/max);
+}
+select("pick").textContent="选用第 "+runs.sft.metrics.at(-1).selected.split("-")[1]+" 轮权重继续训练。";
+const last=dpo.at(-1);
+select("wins").textContent=last.n+" 对验证样本中有 "+last.wins+" 对的首选回答相对另一回答的概率上升。";
+for(const [i,q] of runs.base.answers.entries()){
+ select("example").add(new Option(label[q.id]||q.id,i,q.id==="hint",q.id==="hint"));
+}
+select("show-sft").onchange=()=>{
+ const show=select("show-sft").checked;
+ select("sft-column").hidden=!show;
+ select("comparison").classList.toggle("expanded",show);
+};
+function update(){
+ const n=Number(select("example").value);
+ const q=runs.base.answers[n];
+ select("prompt").textContent=q.messages.map(m=>(m.role==="user"?"学生　":"教师　")+m.content).join("\n");
+ for (const [stage,run] of Object.entries(runs)){
+  const answer=run.answers[n];
+  select(stage).textContent=answer.response;
+  select(stage+"-count").textContent=answer.tokens+" tokens";
+  const warning=select(stage+"-limit");
+  warning.hidden=answer.stopped;
+  warning.textContent=answer.stopped?"":"输出在此处达到 256 token 上限，回答已截断。";
+ }
+ select("check").textContent=q.check;
+}
+select("example").onchange=update;
+update();
+</script>
+</html>

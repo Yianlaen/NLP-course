@@ -1,0 +1,10 @@
+# Install matching CUDA-enabled torch for your operating system first.
+torch==2.13.0
+transformers==5.15.0
+peft==0.22.0
+accelerate==1.16.0
+safetensors==0.8.0
+tokenizers==0.22.2
+fla-core==0.6.1
+jinja2==3.1.6
+huggingface-hub==1.33.0

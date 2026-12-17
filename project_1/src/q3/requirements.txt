@@ -1,0 +1,6 @@
+agent-framework-core==1.28.0
+agent-framework-openai==1.19.0
+openai==3.71.0
+fastapi==0.168.1
+uvicorn==0.58.0
+httpx==0.29.0

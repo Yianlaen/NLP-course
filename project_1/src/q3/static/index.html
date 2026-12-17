@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>折页 · 数学自习室</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="11" fill="#155747"/>
+        <path d="M7 10l10 4v14L7 24Z" fill="#ffdc8c"/><path d="M19 13l10-5v15l-10 5Z" fill="#fffbe8"/>
+        <path d="M13 8l10 1-5 3Z" fill="#90d7ad"/>
+      </svg>
+      折页<span>数学自习室</span>
+    </div>
+    <nav aria-label="模式"><button id="live">我的练习</button><button id="watch">课堂回放</button></nav>
+    <button class="quiet" id="forget">清除学习记录</button>
+  </div>
+</header>
+<main>
+  <section class="intro">
+    <div><div class="tagline">MATH STUDIO &nbsp; / &nbsp; 01</div><h1 id="title">今天想练什么？</h1></div>
+    <div class="status" id="status" role="status">正在打开自习室</div>
+  </section>
+  <div class="grid">
+    <aside>
+      <form id="profile" class="card settings">
+        <h2><span class="marker"></span>学习计划</h2>
+        <label for="background">已有基础</label>
+        <textarea id="background" rows="3" maxlength="300" required>大学一年级，学过比例，容易混淆条件概率里的分母。</textarea>
+        <label for="goal">学习目标</label>
+        <textarea id="goal" rows="3" maxlength="260" required>理解条件概率，知道如何确定分母。</textarea>
+        <div class="choices">
+          <button type="button" data-example="0">概率统计</button>
+          <button type="button" data-example="1">线性代数</button>
+          <button type="button" data-example="2">微积分</button>
+        </div>
+        <fieldset><legend>难度</legend>
+          <div class="levels">
+            <label><input type="radio" name="level" value="auto" checked><span>自适应</span></label>
+            <label><input type="radio" name="level" value="easy"><span>基础</span></label>
+            <label><input type="radio" name="level" value="medium"><span>进阶</span></label>
+            <label><input type="radio" name="level" value="hard"><span>挑战</span></label>
+          </div>
+        </fieldset>
+        <button class="primary wide" id="start">出一道题 <b>→</b></button>
+      </form>
+      <div class="disclosure">实时练习会将学习内容发给 OpenAI，并在本地保存调用记录。请勿输入姓名、学号等个人信息。</div>
+    </aside>
+    <article>
+      <div class="card maincard">
+        <div class="eyebrow"><span id="mode"></span><span id="difficulty"></span></div>
+        <h2 id="topic"></h2>
+        <div id="question"></div>
+        <div id="notes"></div>
+        <div id="welcome" hidden>
+          <svg viewBox="0 0 440 165" role="img" aria-label="用两个圆的交集表示条件概率">
+            <defs><clipPath id="A"><circle cx="170" cy="82" r="68"/></clipPath></defs>
+            <path d="M18 152h404" stroke="#d2dbc9" stroke-dasharray="4 5"/>
+            <circle cx="170" cy="82" r="68" stroke="#438a71" fill="#d8ece1" stroke-width="2"/>
+            <circle cx="266" cy="82" r="68" stroke="#aa7d39" fill="#f9e6b6" stroke-width="2"/>
+            <circle cx="266" cy="82" r="68" fill="#247660" clip-path="url(#A)"/>
+            <text x="145" y="89" fill="#195b4b">A</text><text x="277" y="89" fill="#835217">B</text>
+          </svg>
+          <button id="sample" class="secondary">看一次完整的条件概率辅导 →</button>
+        </div>
+        <div id="turns"></div>
+        <section id="key" hidden></section>
+        <form id="respond" hidden>
+          <label for="response">你的思路</label>
+          <textarea id="response" rows="3" placeholder="写下解法，或输入疑问后选“只追问”……" maxlength="850" required></textarea>
+          <div class="actions">
+            <button id="hint" type="button" class="secondary">给个提示</button>
+            <button id="ask" type="button" class="secondary">只追问</button>
+            <button id="solution" type="button" class="quiet">看解析并结束</button>
+            <button class="primary">提交 <b>↑</b></button>
+          </div>
+        </form>
+        <button id="next" class="primary wide" hidden>再练一题 →</button>
+        <div id="playback" hidden><button id="prev" class="secondary">上一步</button>
+          <span id="counter"></span><button id="forward" class="primary">下一步 →</button></div>
+      </div>
+      <div id="error" hidden role="alert"></div>
+    </article>
+    <aside class="card memory">
+      <h2><span class="marker"></span>学习记录</h2>
+      <div class="stats"><div><strong id="correct">0 / 0</strong><small>首次答对</small></div>
+        <div><strong id="level">进阶</strong><small>下次推荐</small></div></div>
+      <h3>老师记住了</h3><div id="recall"></div>
+      <h3>最近作答</h3><div id="history"></div>
+      <details><summary>谁在辅导我？</summary>
+        <p>出题老师读取学习目标、知识卡和过往错因。核题老师独立验算。评估老师分析最近的解法，辅导老师再用提示或讲解回应。</p>
+        <p>同一目标下，连续两题首次答对会提升一级，首次答错会降低一级。提示和追问不计分。</p>
+      </details>
+    </aside>
+  </div>
+</main>
+<footer>Microsoft Agent Framework &nbsp; · &nbsp; GPT-6 Luna &nbsp; · &nbsp; 本地原型</footer>
+</body>
+</html>

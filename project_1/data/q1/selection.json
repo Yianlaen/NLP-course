@@ -1,0 +1,38 @@
+{
+  "candidates": 2123,
+  "selected": 1500,
+  "excluded": {
+    "failed_or_missing_audit": 44,
+    "failed_review": 249,
+    "source_overlap": 3,
+    "over_quota": 327
+  },
+  "by_group": {
+    "sft linear_algebra concept": 125,
+    "sft linear_algebra solution": 125,
+    "sft linear_algebra quiz": 100,
+    "sft linear_algebra feedback": 75,
+    "sft linear_algebra dialogue": 75,
+    "sft probability_statistics concept": 125,
+    "sft probability_statistics solution": 125,
+    "sft probability_statistics quiz": 100,
+    "sft probability_statistics feedback": 75,
+    "sft probability_statistics dialogue": 75,
+    "preference linear_algebra concept": 63,
+    "preference linear_algebra solution": 62,
+    "preference linear_algebra quiz": 50,
+    "preference linear_algebra feedback": 38,
+    "preference linear_algebra dialogue": 37,
+    "preference probability_statistics concept": 62,
+    "preference probability_statistics solution": 63,
+    "preference probability_statistics quiz": 50,
+    "preference probability_statistics feedback": 37,
+    "preference probability_statistics dialogue": 38
+  },
+  "distinct_sources": 220,
+  "levels": {
+    "hard": 457,
+    "easy": 515,
+    "medium": 528
+  }
+}
