@@ -68,8 +68,9 @@ def format_sample(row, review):
 
 def load_reviews():
     reviews = {r["id"]: r for r in read_rows(WORK / "reviews.jsonl")}
-    if (WORK / "rechecks.jsonl").exists():
-        reviews.update((r["id"], r) for r in read_rows(WORK / "rechecks.jsonl"))
+    rechecks = WORK / "rechecks.jsonl"
+    if rechecks.exists():
+        reviews.update((r["id"], r) for r in read_rows(rechecks))
     return reviews
 
 
@@ -104,7 +105,7 @@ def select(rows, reviews, sources, audited):
 
     # Take scarce groups first. Within a grade prefer less-represented topics.
     used = Counter()
-    index = defaultdict(list)
+    fingerprints = []
     selected = []
     for key in sorted(remaining, key=lambda k: len(groups[k]) / remaining[k]):
         pool = groups[key]
@@ -113,16 +114,14 @@ def select(rows, reviews, sources, audited):
             if not remaining[key]:
                 stats["over_quota"] += 1
                 continue
-            hits = Counter(i for gram in fp for i in index[gram])
-            if any(similar(fp, selected[i][1]) for i in hits if hits[i] >= .72 * len(fp)):
+            if any(similar(fp, other) for other in fingerprints):
                 stats["near_duplicate_prompt"] += 1
                 continue
-            for gram in fp:
-                index[gram].append(len(selected))
-            selected.append((row, fp))
+            fingerprints.append(fp)
+            selected.append(row)
             used[row["chunk"]] += 1
             remaining[key] -= 1
-    return [row for row, _ in selected], remaining, stats
+    return selected, remaining, stats
 
 
 def main():

@@ -1,9 +1,0 @@
-[
-  {"title":"条件概率 · 参照群体","terms":["条件概率","conditional probability","P(A|B)","贝叶斯","bayes"],"note":"P(A|B) = P(A∩B) / P(B), provided P(B) > 0. In a count table, first restrict the sample space to B, then count the overlap within that group. Reversing the condition can change the denominator."},
-  {"title":"抽样 · 标准误","terms":["标准误","standard error","样本均值","sample mean","抽样"],"note":"For n independent observations of equal finite variance σ², the mean has variance σ²/n and standard error σ/√n. The spread of individual observations is distinct from the spread of sample means."},
-  {"title":"统计推断 · p 值","terms":["p值","p-value","p 值","假设检验","hypothesis test"],"note":"Compute the tail probability for a statistic as extreme or more extreme under the stated null and sampling assumptions. A p-value is not a posterior probability for the null."},
-  {"title":"线性代数 · 线性无关","terms":["线性无关","线性相关","线性独立","linear independence","linearly independent","基底","basis"],"note":"A list is independent when the zero linear combination has only the all-zero coefficients. Compare the list size with the dimension and check for pivots. Pairwise non-proportional vectors alone do not suffice."},
-  {"title":"线性代数 · 秩与零度","terms":["秩","零空间","核空间","rank","nullity","null space"],"note":"For a linear map with finite-dimensional domain, rank + nullity = dimension of the domain. For an m by n matrix the domain has dimension n. Count pivot columns for rank."},
-  {"title":"微积分 · 链式法则","terms":["链式法则","复合函数","chain rule","chain-rule","复合求导"],"note":"For differentiable g at x and f at g(x), the derivative of f(g(x)) is f′(g(x))g′(x). Identify inner and outer functions before differentiating. A common error is dropping the inner derivative."},
-  {"title":"微积分 · 乘积法则","terms":["乘积法则","product rule","乘积求导"],"note":"For differentiable functions u and v, (uv)′ = u′v + uv′. Each term differentiates just one factor."}
-]

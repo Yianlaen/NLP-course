@@ -12,4 +12,19 @@ if [ -z "${Q2_PYTHON:-}" ] && [ -x "$cache/q2-openrlhf/venv/bin/python" ]; then
 fi
 export PYTORCH_ALLOC_CONF=expandable_segments:True TORCHDYNAMO_DISABLE=1
 export FLA_USE_CUDA_GRAPH=0 TOKENIZERS_PARALLELISM=false
-exec "$python" -Bu "$@"
+if [ "$1" != fit ]; then
+    exec "$python" -Bu "$@"
+fi
+for stage in sft dpo; do
+    if [ -e "../../work/q2/$stage" ] || [ -e "../../data/q2/$stage/metrics.jsonl" ]; then
+        echo "Existing $stage run. Use a fresh directory." >&2
+        exit 1
+    fi
+done
+"$python" -Bu data.py
+"$python" -Bu train.py sft
+"$python" -Bu train.py dpo
+ln -sT dpo/best ../../work/q2/final
+for stage in base sft dpo render; do
+    "$python" -Bu demo.py "$stage"
+done

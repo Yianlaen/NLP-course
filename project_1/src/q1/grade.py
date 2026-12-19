@@ -64,8 +64,7 @@ def grading_input(row):
 def grade(api, row, stage="grade"):
     messages, flip = grading_input(row)
     paired = row["kind"] == "preference"
-    result, usage = meter.ask(api, WORK, row["id"], stage, messages,
-                              Comparison if paired else Review)
+    result = meter.ask(api, row["id"], stage, messages, Comparison if paired else Review)
     scores = [result.first.model_dump()]
     winner = None
     if paired:
@@ -75,28 +74,25 @@ def grade(api, row, stage="grade"):
         if result.better != "tie":
             winner = int(result.better == "second") ^ int(flip)
     return dict(id=row["id"], model=meter.MODEL, rubric=2, scores=scores, winner=winner,
-                usable_prompt=result.usable_prompt, reason=result.reason, usage=usage)
+                usable_prompt=result.usable_prompt, reason=result.reason)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", required=True, type=int)
-    parser.add_argument("--workers", default=4, type=int)
     parser.add_argument("--recheck", action="store_true", help="Recheck possible v1 metadata false positives")
     args = parser.parse_args()
-    if min(args.limit, args.workers) < 1:
-        parser.error("Use positive values.")
-    rows = list(read_rows(WORK / "candidates.jsonl"))
+    rows = read_rows(WORK / "candidates.jsonl")
     stage = "grade"
     out = WORK / "reviews.jsonl"
     if args.recheck:
         flagged = {r["id"] for r in read_rows(out)
                    if not r["usable_prompt"] and "rubric" not in r
                    and any(s in r["reason"].lower() for s in ("copied", "instruction", "metadata"))}
-        rows = [r for r in rows if r["id"] in flagged]
+        rows = (r for r in rows if r["id"] in flagged)
         stage = "recheck"
         out = WORK / "rechecks.jsonl"
-    execute(rows, out, partial(grade, stage=stage), args.limit, args.workers, (stage,))
+    execute(rows, out, partial(grade, stage=stage), args.limit, (stage,))
 
 
 if __name__ == "__main__":

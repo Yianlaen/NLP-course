@@ -8,8 +8,7 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 
-HERE = Path(__file__).resolve().parent
-WORK = HERE.parents[1] / "work/q1"
+WORK = Path(__file__).resolve().parents[2] / "work/q1"
 LADR = "https://ladr.pretext.plus/"
 SECTIONS = (
     "x1DefVS", "x1Subspaces", "x2spli", "bases", "dimension",
@@ -25,7 +24,7 @@ DEPENDENT_EXAMPLES = {3: {1641, 1669, 1740, 1766, 2150}, 5: {1681, 2425, 2661},
                       6: {952, 1016, 1384, 1645}, 7: {765, 1555, 1637, 2795, 2837}}
 CALCULUS = re.compile(
     r"\b(?:derivatives?|differentiat\w*|integrals?|integrat\w*|calculus|antiderivatives?)\b"
-    r"|\\(?:int|iint|oint|partial)(?![a-z])|∫|微积分|求导|导数|积分", re.I
+    r"|\\(?:int|iint|oint|partial)(?![a-z])|∫", re.I
 )
 DEPENDENT = re.compile(r"previous (?:example|result|theorem)|(?:defined|mentioned) above", re.I)
 TEX_COMMANDS = set("""
@@ -124,24 +123,17 @@ def probability_sections(tex, chapter, filename):
 
 def main():
     cache = WORK / "html"
-    cache.mkdir(parents=True, exist_ok=True)
     rows = []
     for slug in SECTIONS:
         path = cache / f"{slug}.html"
         html = download(path, LADR + path.name)
-        blocks = list(linear_sections(html, slug))
-        if not blocks:
-            raise ValueError(f"Check source format for {slug}")
-        rows.extend(blocks)
+        rows.extend(linear_sections(html, slug))
     for chapter, slug in enumerate(CHAPTERS, 3):
         name = f"ch_{slug}.tex"
         filename = f"ch_{slug}/TeX/{name}"
         tex = download(WORK / "tex" / name,
                        f"https://raw.githubusercontent.com/{OPENINTRO}/{REVISION}/{filename}")
-        blocks = list(probability_sections(tex.decode(), chapter, filename))
-        if not blocks:
-            raise ValueError(f"No usable passages for {filename}")
-        rows.extend(blocks)
+        rows.extend(probability_sections(tex.decode(), chapter, filename))
     if len({row["id"] for row in rows}) != len(rows):
         raise ValueError("Duplicate source id")
     out = WORK / "chunks.jsonl"

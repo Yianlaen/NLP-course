@@ -38,7 +38,7 @@ def split(kind):
     for i, (r, info) in enumerate(zip(rows, (m for m in meta if m['kind'] == kind), strict=True), 1):
         assert i == info['line']
         key = 'valid' if info['chunk'] in held else 'train'
-        result[key].append(dict(r, id=info['id'], chunk=info['chunk'], task=info['task'], subject=info['subject']))
+        result[key].append(dict(r, id=info['id'], chunk=info['chunk']))
     return result
 
 
@@ -67,12 +67,7 @@ class Chat:
 
 
 if __name__ == '__main__':
-    chat = Chat()
     ids = {}
-    for kind in ['sft', 'preference']:
-        rows = split(kind)
-        ids[kind] = {key: [r['id'] for r in part] for key, part in rows.items()}
-        for key, part in rows.items():
-            ex = [chat.example(r) for r in part]
-            print(kind, key, len(ex), max(len(e['prefix']) + max(map(len, e['answers'])) for e in ex))
+    for kind in ('sft', 'preference'):
+        ids[kind] = {key: [r['id'] for r in part] for key, part in split(kind).items()}
     write(DATA / 'split.json', ids)

@@ -5,8 +5,10 @@ import hashlib
 import json
 import random
 import re
-from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
-from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+from itertools import chain, islice
+
+from openai import BadRequestError, LengthFinishReasonError
 
 from pydantic import BaseModel
 
@@ -66,12 +68,26 @@ def line(row):
     return json.dumps(row, ensure_ascii=False) + "\n"
 
 
-def plan(chunks, count, seed, language, kind, task_only=None):
+# Each round gives the count per subject, seed, optional task and subject restriction.
+ROUNDS = {
+    "sft": [
+        (700, 42, None, None),
+        (40, 218, "dialogue", None),
+        (14, 92, "quiz", None),
+        (12, 93, "solution", None),
+        (10, 94, "concept", None),
+        (24, 131, "solution", "probability_statistics"),
+        (20, 132, "quiz", "probability_statistics"),
+    ],
+    "preference": [(450, 135, None, None), (20, 317, "dialogue", None)],
+}
+
+
+def plan(chunks, count, seed, kind, task_only=None):
     rng = random.Random(seed)
     pools = [[c for c in chunks if c["subject"] == s] for s in SUBJECTS]
     if any(not pool for pool in pools):
         raise ValueError("Both subjects need passages")
-    # One of each in the first five, then 5/5/4/3/3 in a full block of 20.
     schedule = list(TASKS)
     extra = [t for t, n in zip(TASKS, (4, 4, 3, 2, 2)) for _ in range(n)]
     rng.shuffle(extra)
@@ -96,12 +112,12 @@ def plan(chunks, count, seed, language, kind, task_only=None):
             if task_only == "dialogue":
                 directions += (" In the follow-up the learner changes one assumption and asks "
                                "how this affects the earlier answer. Explain the change explicitly.")
-            request = (f"Write a new example in {language}. {directions}\n"
+            request = (f"Write a new example in English. {directions}\n"
                        f"Target difficulty: {level}.\nTopic: {source['topic']}\n"
                        f"<background>{source['text']}</background>\n"
                        "Now invent the student's words and tutor response from scratch.")
             messages = [
-                {"role": "system", "content": f"{SYSTEM}\nRespond in {language}. {recipe}"},
+                {"role": "system", "content": f"{SYSTEM}\nRespond in English. {recipe}"},
                 {"role": "user", "content": request},
             ]
             yield {
@@ -144,90 +160,55 @@ def candidate(job, example):
 
 
 def synthesize(client, job):
-    example, usage = meter.ask(client, WORK, job["id"], job["kind"], job["messages"],
-                               Example if job["kind"] == "sft" else Pair)
-    return dict(candidate(job, example), model=meter.MODEL, usage=usage)
+    schema = Example if job["kind"] == "sft" else Pair
+    example = meter.ask(client, job["id"], job["kind"], job["messages"], schema)
+    return dict(candidate(job, example), model=meter.MODEL)
 
 
-def execute(jobs, out, worker, limit, workers, stages=("sft", "preference")):
-    client = meter.client()
+def execute(jobs, out, worker, limit, stages):
+    if limit < 1:
+        raise ValueError("--limit must be positive")
+    # A failed request can still cost money. Skip all attempts logged for this stage.
     seen = {r["id"] for r in read_rows(out)} if out.exists() else set()
-    # Never pay twice for the same attempt, including truncated responses.
-    if (WORK / "usage.jsonl").exists():
-        seen.update(r["job"] for r in read_rows(WORK / "usage.jsonl") if r["stage"] in stages)
-    pending = []
-    for job in jobs:
-        if job["id"] not in seen:
-            pending.append(job)
-            seen.add(job["id"])
-            if len(pending) == limit:
-                break
-    with out.open("a", encoding="utf-8") as f, ThreadPoolExecutor(workers) as pool:
-        jobs = iter(pending)
-        running = {}
-        completed = errors = 0
-        stop = False
-        while True:
-            while not stop and len(running) < workers and (job := next(jobs, None)):
-                running[pool.submit(worker, client, job)] = job
-            if not running:
-                break
-            for future in wait(running, return_when=FIRST_COMPLETED).done:
-                job = running.pop(future)
-                try:
-                    row = future.result()
-                except Exception as exc:
-                    errors += 1
-                    status = getattr(exc, "status_code", None)
-                    print("Skipped", job["id"], type(exc).__name__, status,
-                          getattr(exc, "code", None), flush=True)
-                    stop |= (status not in (None, 400) or isinstance(exc, RuntimeError)
-                             or errors > 10 + completed // 5)
-                    continue
-                f.write(line(row))
-                f.flush()
-                completed += 1
-                if completed % 100 == 0:
-                    print(f"{completed} new records in {out.name}", flush=True)
-    print(f"Saved {completed}, skipped {errors} for {out}", flush=True)
-    if stop:
-        raise RuntimeError("Stopped sending requests. Check budget and API status.")
+    ledger = WORK / "usage.jsonl"
+    if ledger.exists():
+        seen.update(r["job"] for r in read_rows(ledger) if r["stage"] in stages)
+    pending = (job for job in jobs if job["id"] not in seen)
 
+    def process(job):
+        try:
+            return worker(api, job)
+        except (ValueError, BadRequestError, LengthFinishReasonError) as error:
+            print("Skipped", job["id"], type(error).__name__)
 
-def run(path: Path, limit: int, workers=4):
-    execute(read_rows(path), WORK / "candidates.jsonl", synthesize, limit, workers)
+    with meter.client() as api, out.open("a") as file, ThreadPoolExecutor(4) as pool:
+        for row in pool.map(process, islice(pending, limit), buffersize=4):
+            if row is not None:
+                file.write(line(row))
+                file.flush()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    preview = commands.add_parser("plan", help="Write a local JSONL preview")
-    preview.add_argument("--per-subject", type=int, default=5)
-    preview.add_argument("--language", choices=("English", "Chinese"), default="English")
-    preview.add_argument("--seed", type=int, default=42)
-    preview.add_argument("--task", choices=TASKS, help="Top up a specific teaching activity")
-    preview.add_argument("--subject", choices=SUBJECTS)
-    preview.add_argument("--append", action="store_true", help="Keep prior plans and add new requests")
-    send = commands.add_parser("run", help="Send saved requests to OpenAI")
-    send.add_argument("--limit", required=True, type=int, help="Maximum new requests across both subjects")
-    send.add_argument("--workers", type=int, default=4)
-    for command in (preview, send):
-        command.add_argument("--kind", choices=("sft", "preference"), default="sft")
+    commands.add_parser("plan")
+    commands.add_parser("run").add_argument("--limit", required=True, type=int)
     args = parser.parse_args()
-    path = WORK / f"{args.kind}_requests.jsonl"
-    if args.command == "plan":
-        if args.per_subject < 1:
-            parser.error("--per-subject must be positive")
-        rows = plan(list(read_rows(WORK / "chunks.jsonl")), args.per_subject,
-                    args.seed, args.language, args.kind, args.task)
-        unique = {r["id"]: r for r in read_rows(path)} if args.append and path.exists() else {}
-        unique.update((r["id"], r) for r in rows if not args.subject or r["subject"] == args.subject)
-        path.write_text("".join(map(line, unique.values())), encoding="utf-8")
-        print(f"{len(unique)} unique requests in {path}. No API calls.")
-    else:
-        if args.limit < 1:
-            parser.error("--limit must be positive")
-        run(path, args.limit, args.workers)
+    paths = {kind: WORK / f"{kind}_requests.jsonl" for kind in ROUNDS}
+    if args.command == "run":
+        jobs = chain.from_iterable(map(read_rows, paths.values()))
+        execute(jobs, WORK / "candidates.jsonl", synthesize, args.limit, ROUNDS)
+        return
+
+    chunks = list(read_rows(WORK / "chunks.jsonl"))
+    for kind, rounds in ROUNDS.items():
+        unique = {}
+        for count, seed, task, subject in rounds:
+            for job in plan(chunks, count, seed, kind, task):
+                if subject is None or job["subject"] == subject:
+                    unique[job["id"]] = job
+        paths[kind].write_text("".join(map(line, unique.values())))
+        print(kind, len(unique))
 
 
 if __name__ == "__main__":

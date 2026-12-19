@@ -26,7 +26,7 @@ State the decisive calculation or check in at most 50 words, then return your ve
 def audit(api, job):
     messages = [{"role": "system", "content": PROMPT},
                 {"role": "user", "content": line(job["conversation"])}]
-    result, _ = meter.ask(api, WORK, job["id"], "audit", messages, Check)
+    result = meter.ask(api, job["id"], "audit", messages, Check)
     return dict(id=job["id"], model=meter.MODEL, **result.model_dump())
 
 
@@ -45,8 +45,5 @@ def audit_jobs():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", required=True, type=int)
-    parser.add_argument("--workers", default=4, type=int)
     args = parser.parse_args()
-    if min(args.limit, args.workers) < 1:
-        parser.error("Use positive values.")
-    execute(audit_jobs(), WORK / "audit.jsonl", audit, args.limit, args.workers, ("audit",))
+    execute(audit_jobs(), WORK / "audit.jsonl", audit, args.limit, ("audit",))

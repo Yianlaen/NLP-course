@@ -3,8 +3,6 @@ import argparse
 import json
 import math
 import random
-import time
-from pathlib import Path
 from statistics import mean
 
 import torch
@@ -13,6 +11,10 @@ from torch.utils.checkpoint import checkpoint
 
 from data import Chat, DATA, WORK, MODEL, REV, split, write
 from model import load
+
+SEED = 42
+BATCH = 8
+BETA = 0.1
 
 
 def sequence_nll(model, ex, pad):
@@ -63,42 +65,32 @@ def preference_metrics(rows, values, reference, beta):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('stage', choices=('sft', 'dpo'))
-    parser.add_argument('--name')
-    parser.add_argument('--adapter', type=Path, default=WORK / 'sft/best')
-    parser.add_argument('--epochs', type=int)
-    parser.add_argument('--lr', type=float)
-    parser.add_argument('--batch', type=int, default=8)
-    parser.add_argument('--beta', type=float, default=.1)
-    parser.add_argument('--seed', type=int, default=42)
-    args = parser.parse_args()
-    paired = args.stage == 'dpo'
-    epochs = args.epochs or (1 if paired else 3)
-    lr = args.lr or (5e-6 if paired else 5e-5)
-    name = args.name or args.stage
-    out = WORK / name
+    stage = parser.parse_args().stage
+    paired = stage == 'dpo'
+    epochs, lr = (1, 5e-6) if paired else (3, 5e-5)
+    out = WORK / stage
     out.mkdir(parents=True, exist_ok=False)
-    start = time.monotonic()
-    rng = random.Random(args.seed)
-    torch.manual_seed(args.seed)
+    rng = random.Random(SEED)
+    torch.manual_seed(SEED)
     chat = Chat()
     rows = split('preference' if paired else 'sft')
     train, valid = [[chat.example(r) for r in rows[k]] for k in ['train', 'valid']]
     all_rows = train + valid
     assert len({r['id'] for r in all_rows}) == len(all_rows)
-    model = load(args.adapter.resolve(strict=True) if paired else None, train=True)
+    adapter = (WORK / 'sft/best').resolve(strict=True) if paired else None
+    model = load(adapter, train=True)
     params = [p for p in model.parameters() if p.requires_grad]
-    config = dict(model=MODEL, revision=REV, stage=args.stage, seed=args.seed, lr=lr,
-                  epochs=epochs, batch=args.batch, train=len(train), valid=len(valid),
+    config = dict(model=MODEL, revision=REV, stage=stage, seed=SEED, lr=lr,
+                  epochs=epochs, batch=BATCH, train=len(train), valid=len(valid),
                   parameters=sum(p.numel() for p in params), device=torch.cuda.get_device_name(0))
     if paired:
-        config.update(beta=args.beta, adapter='/'.join(args.adapter.resolve().parts[-2:]))
-    write(DATA / name / 'config.json', config)
-    print(config)
+        config.update(beta=BETA, adapter=str(adapter.relative_to(WORK)))
+    write(DATA / stage / 'config.json', config)
+
     def record(event, **fields):
-        info = dict(event=event, seconds=round(time.monotonic()-start, 2),
-                    peak_gib=round(torch.cuda.max_memory_allocated()/2**30, 3), **fields)
-        print(json.dumps(info), flush=True)
-        with (DATA / name / 'metrics.jsonl').open('a') as file:
+        info = dict(event=event, **fields)
+        print(info, flush=True)
+        with (DATA / stage / 'metrics.jsonl').open('a') as file:
             file.write(json.dumps(info)+'\n')
 
     reference = {}
@@ -112,11 +104,8 @@ def main():
     def evaluate(epoch):
         v = score(model, valid, chat.pad)
         if paired:
-            info = preference_metrics(valid, v, reference, args.beta)
+            info = preference_metrics(valid, v, reference, BETA)
             record('validation', epoch=epoch, **info)
-            write(out / f'margins-{epoch}.json', [
-                dict(id=e['id'], relative_log_odds=dpo_margin(u).item()-reference[e['id']])
-                for e, u in zip(valid, v, strict=True)])
             return info['loss']
         total = sum(len(x['answers'][0]) for x in valid)
         loss = sum(x.item() for x in v) / total
@@ -127,15 +116,15 @@ def main():
     if not paired:
         evaluate(0)
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=.01, foreach=False)
-    steps = math.ceil(len(train)/args.batch) * epochs
+    steps = math.ceil(len(train)/BATCH) * epochs
     warmup = max(1, round(steps * .06))
     step = 0
     for epoch in range(1, epochs+1):
         rng.shuffle(train)
         model.train()
         losses = []
-        for pos in range(0, len(train), args.batch):
-            batch = train[pos:pos+args.batch]
+        for pos in range(0, len(train), BATCH):
+            batch = train[pos:pos+BATCH]
             step += 1
             progress = max(0., (step-warmup)/max(1, steps-warmup))
             rate = lr * min(1., step/warmup) * (.55 + .45*math.cos(math.pi*progress))
@@ -145,16 +134,13 @@ def main():
                 with torch.autocast('cuda', dtype=torch.bfloat16):
                     nll = sequence_nll(model, ex, chat.pad)
                     if paired:
-                        loss = -F.logsigmoid(args.beta * (dpo_margin(nll) - reference[ex['id']]))
+                        loss = -F.logsigmoid(BETA * (dpo_margin(nll) - reference[ex['id']]))
                     else:
                         loss = nll[0] / len(ex['answers'][0])
                 (loss / len(batch)).backward()
                 losses.append(loss.detach().item())
-            norm = torch.nn.utils.clip_grad_norm_(params, 1., error_if_nonfinite=True)
+            torch.nn.utils.clip_grad_norm_(params, 1., error_if_nonfinite=True)
             opt.step()
-            if step == 1 or step % 10 == 0 or pos+len(batch) == len(train):
-                record('update', epoch=epoch, step=step, lr=rate, recent_loss=mean(losses[-80:]),
-                       grad_norm=norm.item())
         opt.zero_grad(set_to_none=True)
         path = out / f'epoch-{epoch}'
         model.save_pretrained(path, save_embedding_layers=False)
@@ -165,9 +151,6 @@ def main():
             link = out / 'best'
             link.unlink(missing_ok=True)
             link.symlink_to(path.name, target_is_directory=True)
-        else:
-            record('early_stop', epoch=epoch)
-            break
     record('complete', selected=(out / 'best').resolve().name, best_loss=best)
 
 

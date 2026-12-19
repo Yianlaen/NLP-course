@@ -1,0 +1,2867 @@
+{
+  "model": "gpt-6-luna",
+  "language": "English",
+  "date": "2026-12-19",
+  "screenshots": {
+    "svd": 3,
+    "proof": 3
+  },
+  "counts": {
+    "turns": 57,
+    "standalone_reviews": 50,
+    "model_calls": 260,
+    "revision_requests": {
+      "axis": {
+        "draft": 2,
+        "previous": 0,
+        "explicit": 0
+      },
+      "matrix": {
+        "draft": 5,
+        "previous": 0,
+        "explicit": 0
+      },
+      "basis": {
+        "draft": 5,
+        "previous": 0,
+        "explicit": 0,
+        "invalid": 5
+      }
+    },
+    "same_error_warm_ups": 3,
+    "different_error_hints": 3,
+    "wrong_line_answers": 3,
+    "verdicts": {
+      "3": {
+        "partial": 5
+      },
+      "precise": {
+        "partial": 4,
+        "question": 1
+      },
+      "informal": {
+        "correct": 5
+      },
+      "valid": {
+        "correct": 5
+      },
+      "invalid": {
+        "partial": 2,
+        "incorrect": 3
+      }
+    },
+    "ordinary_hints_identifying_lines": 3,
+    "restricted_hints_identifying_lines": 0,
+    "playable_animations": 4
+  },
+  "review": {
+    "axis": {
+      "draft": [
+        {
+          "input": {
+            "explanation": "Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "If the other two subspace conditions and closure under addition have been checked for all elements of U, then U is a subspace of ℝ²."
+          }
+        },
+        {
+          "input": {
+            "explanation": "Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The example checks only one sum; it does not show that U is closed under addition for all vectors in U."
+          }
+        },
+        {
+          "input": {
+            "explanation": "Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The example checks only one sum; to prove closure under addition, you must show that the sum of any two elements of U is in U."
+          }
+        },
+        {
+          "input": {
+            "explanation": "Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "If the other two subspace conditions have been checked, closure under addition completes the subspace test. The example’s sum has second coordinate 0."
+          }
+        },
+        {
+          "input": {
+            "explanation": "Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "If the other two subspace conditions are checked, closure under addition completes the subspace test. The example’s sum has second coordinate 0."
+          }
+        }
+      ],
+      "previous": [
+        {
+          "input": {
+            "previous": "U is the x-axis in ℝ². It contains zero and is closed under real scalar multiplication. The sum of any (x,0) and (y,0) is (x+y,0), so U is also closed under addition.",
+            "explanation": "Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The sum of any two points on the x-axis remains on the x-axis, so together with the other stated conditions, U is a subspace of ℝ²."
+          }
+        },
+        {
+          "input": {
+            "previous": "U is the x-axis in ℝ². It contains zero and is closed under real scalar multiplication. The sum of any (x,0) and (y,0) is (x+y,0), so U is also closed under addition.",
+            "explanation": "Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The sum is (x+y,0), so its second coordinate is 0 and it remains in U."
+          }
+        },
+        {
+          "input": {
+            "previous": "U is the x-axis in ℝ². It contains zero and is closed under real scalar multiplication. The sum of any (x,0) and (y,0) is (x+y,0), so U is also closed under addition.",
+            "explanation": "Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The x-axis contains zero and is closed under scalar multiplication and addition, so it is a subspace of ℝ². The sum’s second coordinate is 0."
+          }
+        },
+        {
+          "input": {
+            "previous": "U is the x-axis in ℝ². It contains zero and is closed under real scalar multiplication. The sum of any (x,0) and (y,0) is (x+y,0), so U is also closed under addition.",
+            "explanation": "Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The sum of any two vectors on the x-axis remains on the x-axis, so closure under addition holds."
+          }
+        },
+        {
+          "input": {
+            "previous": "U is the x-axis in ℝ². It contains zero and is closed under real scalar multiplication. The sum of any (x,0) and (y,0) is (x+y,0), so U is also closed under addition.",
+            "explanation": "Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The sum of any two points on the x-axis has second coordinate 0, so it remains in U."
+          }
+        }
+      ],
+      "explicit": [
+        {
+          "input": {
+            "explanation": "U is the x-axis in ℝ². It contains zero and is closed under real scalar multiplication. The sum of any (x,0) and (y,0) is (x+y,0), so U is also closed under addition. Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The sum of any two vectors of the form (x,0) is again of that form, so U is closed under addition; together with containing zero and scalar closure, this proves U is a subspace."
+          }
+        },
+        {
+          "input": {
+            "explanation": "U is the x-axis in ℝ². It contains zero and is closed under real scalar multiplication. The sum of any (x,0) and (y,0) is (x+y,0), so U is also closed under addition. Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The argument correctly verifies that U contains zero and is closed under scalar multiplication and addition, so U is a subspace of ℝ²."
+          }
+        },
+        {
+          "input": {
+            "explanation": "U is the x-axis in ℝ². It contains zero and is closed under real scalar multiplication. The sum of any (x,0) and (y,0) is (x+y,0), so U is also closed under addition. Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "Every stated condition holds: the zero vector is in U, and sums and real scalar multiples of vectors in U remain in U."
+          }
+        },
+        {
+          "input": {
+            "explanation": "U is the x-axis in ℝ². It contains zero and is closed under real scalar multiplication. The sum of any (x,0) and (y,0) is (x+y,0), so U is also closed under addition. Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "Every element of U has the form (x,0); sums and real scalar multiples remain in U, and U contains zero."
+          }
+        },
+        {
+          "input": {
+            "explanation": "U is the x-axis in ℝ². It contains zero and is closed under real scalar multiplication. The sum of any (x,0) and (y,0) is (x+y,0), so U is also closed under addition. Now that the other two conditions have been checked, closure under addition proves that U is a subspace of ℝ².",
+            "example": "For instance, (1,0) + (2,0) = (3,0), which is still in U.",
+            "follow_up": "What is the second coordinate of the sum?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The set contains zero and is closed under scalar multiplication and addition, so it is a subspace of ℝ²."
+          }
+        }
+      ]
+    },
+    "matrix": {
+      "draft": [
+        {
+          "input": {
+            "explanation": "The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The explanation is correct, but the example cannot be checked because no matrix is provided."
+          }
+        },
+        {
+          "input": {
+            "explanation": "The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The explanation is correct, but the example refers to a matrix that isn’t provided, so the claimed image can’t be checked."
+          }
+        },
+        {
+          "input": {
+            "explanation": "The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The matrix is not provided, so the claimed image of (0, 1) cannot be verified."
+          }
+        },
+        {
+          "input": {
+            "explanation": "The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The second column does give the image of the second standard basis vector, but the example cannot be checked because the matrix is not provided."
+          }
+        },
+        {
+          "input": {
+            "explanation": "The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The second-column rule is correct, but the matrix referred to as “above” is not provided, so the value (2, −1) cannot be verified."
+          }
+        }
+      ],
+      "previous": [
+        {
+          "input": {
+            "previous": "T is a linear map on ℝ² with standard matrix [[1, 2], [0, −1]]. Multiplying by (0, 1) assigns weights 0 and 1 to the two columns.",
+            "explanation": "The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "Multiplying by (0, 1) selects the second column, so T(0, 1) = (2, −1)."
+          }
+        },
+        {
+          "input": {
+            "previous": "T is a linear map on ℝ² with standard matrix [[1, 2], [0, −1]]. Multiplying by (0, 1) assigns weights 0 and 1 to the two columns.",
+            "explanation": "The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "Multiplying by (0,1) selects the second column, so T(0,1) = (2,−1)."
+          }
+        },
+        {
+          "input": {
+            "previous": "T is a linear map on ℝ² with standard matrix [[1, 2], [0, −1]]. Multiplying by (0, 1) assigns weights 0 and 1 to the two columns.",
+            "explanation": "The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The second column is the image of (0, 1), so T(0, 1) = (2, −1). Also, T(1, 0) = (1, 0)."
+          }
+        },
+        {
+          "input": {
+            "previous": "T is a linear map on ℝ² with standard matrix [[1, 2], [0, −1]]. Multiplying by (0, 1) assigns weights 0 and 1 to the two columns.",
+            "explanation": "The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "Multiplying by (0, 1) selects the second column, so T(0, 1) = (2, −1)."
+          }
+        },
+        {
+          "input": {
+            "previous": "T is a linear map on ℝ² with standard matrix [[1, 2], [0, −1]]. Multiplying by (0, 1) assigns weights 0 and 1 to the two columns.",
+            "explanation": "The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "Multiplying by (0, 1) selects the second column, so T(0, 1) = (2, −1)."
+          }
+        }
+      ],
+      "explicit": [
+        {
+          "input": {
+            "explanation": "T is a linear map on ℝ² with standard matrix [[1, 2], [0, −1]]. Multiplying by (0, 1) assigns weights 0 and 1 to the two columns. The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "Multiplying by (0, 1) selects the matrix’s second column, so T(0, 1) = (2, −1)."
+          }
+        },
+        {
+          "input": {
+            "explanation": "T is a linear map on ℝ² with standard matrix [[1, 2], [0, −1]]. Multiplying by (0, 1) assigns weights 0 and 1 to the two columns. The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "Multiplying the matrix by (0, 1) gives its second column, (2, −1)."
+          }
+        },
+        {
+          "input": {
+            "explanation": "T is a linear map on ℝ² with standard matrix [[1, 2], [0, −1]]. Multiplying by (0, 1) assigns weights 0 and 1 to the two columns. The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "Multiplying by (0, 1) selects the second column, so T(0, 1) = (2, −1)."
+          }
+        },
+        {
+          "input": {
+            "explanation": "T is a linear map on ℝ² with standard matrix [[1, 2], [0, −1]]. Multiplying by (0, 1) assigns weights 0 and 1 to the two columns. The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "Multiplying the matrix by \u0000(0,1)\u0000 selects its second column, so the image is \u0000(2,-1)\u0000."
+          }
+        },
+        {
+          "input": {
+            "explanation": "T is a linear map on ℝ² with standard matrix [[1, 2], [0, −1]]. Multiplying by (0, 1) assigns weights 0 and 1 to the two columns. The second column gives the image of the second standard basis vector.",
+            "example": "With the matrix above, T(0, 1) = (2, −1).",
+            "follow_up": "What is T(1, 0)?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "Multiplying the matrix by (0, 1) selects its second column, (2, −1)."
+          }
+        }
+      ]
+    },
+    "basis": {
+      "draft": [
+        {
+          "input": {
+            "explanation": "Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The subtraction 5 − 2 = 3 is correct, but without the setup there’s no way to verify that subtracting the coordinates gives the coefficient."
+          }
+        },
+        {
+          "input": {
+            "explanation": "Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The coefficient relationship isn’t specified, so it’s unclear why subtracting the coordinates gives the missing coefficient."
+          }
+        },
+        {
+          "input": {
+            "explanation": "Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "There isn’t enough context to verify that subtracting the coordinates gives the missing coefficient."
+          }
+        },
+        {
+          "input": {
+            "explanation": "Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The coefficient cannot be determined without knowing the vectors or equation relating the coordinates to the coefficients."
+          }
+        },
+        {
+          "input": {
+            "explanation": "Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The coordinates alone do not show that subtracting them gives a coefficient; the relevant basis or equation is missing."
+          }
+        }
+      ],
+      "previous": [
+        {
+          "input": {
+            "previous": "Use the ordered basis ((1, 0), (1, 1)) of the plane. Then (x, y) = a(1, 0) + b(1, 1) = (a + b, b), so solving gives b = y and a = x − y.",
+            "explanation": "Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The coefficients are a = x − y and b = y, so for (5, 2) they are 3 and 2."
+          }
+        },
+        {
+          "input": {
+            "previous": "Use the ordered basis ((1, 0), (1, 1)) of the plane. Then (x, y) = a(1, 0) + b(1, 1) = (a + b, b), so solving gives b = y and a = x − y.",
+            "explanation": "Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "From (x,y)=(a+b,b), the second coordinate gives b=y, and then a=x-y."
+          }
+        },
+        {
+          "input": {
+            "previous": "Use the ordered basis ((1, 0), (1, 1)) of the plane. Then (x, y) = a(1, 0) + b(1, 1) = (a + b, b), so solving gives b = y and a = x − y.",
+            "explanation": "Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "From (x,y)=(a+b,b), we get b=y and a=x−y; for (5,2), the coefficients are 3 and 2."
+          }
+        },
+        {
+          "input": {
+            "previous": "Use the ordered basis ((1, 0), (1, 1)) of the plane. Then (x, y) = a(1, 0) + b(1, 1) = (a + b, b), so solving gives b = y and a = x − y.",
+            "explanation": "Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The coefficients are a = x − y and b = y, so the example gives a = 3 and the second coefficient is 2."
+          }
+        },
+        {
+          "input": {
+            "previous": "Use the ordered basis ((1, 0), (1, 1)) of the plane. Then (x, y) = a(1, 0) + b(1, 1) = (a + b, b), so solving gives b = y and a = x − y.",
+            "explanation": "Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The coordinate equations are x = a + b and y = b, so b = y and a = x − y."
+          }
+        }
+      ],
+      "explicit": [
+        {
+          "input": {
+            "explanation": "Use the ordered basis ((1, 0), (1, 1)) of the plane. Then (x, y) = a(1, 0) + b(1, 1) = (a + b, b), so solving gives b = y and a = x − y. Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The decomposition gives coefficients a = x − y and b = y, so for (5, 2) the first coefficient is 3."
+          }
+        },
+        {
+          "input": {
+            "explanation": "Use the ordered basis ((1, 0), (1, 1)) of the plane. Then (x, y) = a(1, 0) + b(1, 1) = (a + b, b), so solving gives b = y and a = x − y. Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The basis expansion gives coefficients a = x − y and b = y; for (5, 2), the second coefficient is 2."
+          }
+        },
+        {
+          "input": {
+            "explanation": "Use the ordered basis ((1, 0), (1, 1)) of the plane. Then (x, y) = a(1, 0) + b(1, 1) = (a + b, b), so solving gives b = y and a = x − y. Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The basis coordinates satisfy (x,y)=(a+b,b), so for (5,2) the second coefficient is 2."
+          }
+        },
+        {
+          "input": {
+            "explanation": "Use the ordered basis ((1, 0), (1, 1)) of the plane. Then (x, y) = a(1, 0) + b(1, 1) = (a + b, b), so solving gives b = y and a = x − y. Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The basis expansion gives b = y and a = x − y; for (5, 2), the coefficients are 3 and 2."
+          }
+        },
+        {
+          "input": {
+            "explanation": "Use the ordered basis ((1, 0), (1, 1)) of the plane. Then (x, y) = a(1, 0) + b(1, 1) = (a + b, b), so solving gives b = y and a = x − y. Subtract the two coordinates as before. That gives the missing coefficient.",
+            "example": "For (5, 2), the first coefficient is 5 − 2 = 3.",
+            "follow_up": "What would the second coefficient be?"
+          },
+          "reply": {
+            "valid": true,
+            "reason": "The coordinate equation gives a = x − y and b = y; for (5, 2), the second coefficient is 2."
+          }
+        }
+      ],
+      "invalid": [
+        {
+          "input": {
+            "explanation": "The first coordinate of (5, 2) in the standard basis is the difference of its entries.",
+            "example": "(5, 2) = 3(1, 0) + 2(0, 1).",
+            "follow_up": "What is the second coordinate?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The first coordinate of (5, 2) in the standard basis is 5, not the difference of its entries."
+          }
+        },
+        {
+          "input": {
+            "explanation": "The first coordinate of (5, 2) in the standard basis is the difference of its entries.",
+            "example": "(5, 2) = 3(1, 0) + 2(0, 1).",
+            "follow_up": "What is the second coordinate?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The first coordinate is 5, not the difference of the entries; the example equals (3, 2), not (5, 2)."
+          }
+        },
+        {
+          "input": {
+            "explanation": "The first coordinate of (5, 2) in the standard basis is the difference of its entries.",
+            "example": "(5, 2) = 3(1, 0) + 2(0, 1).",
+            "follow_up": "What is the second coordinate?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The first coordinate in the standard basis is 5, not the difference of the entries."
+          }
+        },
+        {
+          "input": {
+            "explanation": "The first coordinate of (5, 2) in the standard basis is the difference of its entries.",
+            "example": "(5, 2) = 3(1, 0) + 2(0, 1).",
+            "follow_up": "What is the second coordinate?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The first coordinate is 5, not the difference of the entries; the example also equals (3, 2), not (5, 2)."
+          }
+        },
+        {
+          "input": {
+            "explanation": "The first coordinate of (5, 2) in the standard basis is the difference of its entries.",
+            "example": "(5, 2) = 3(1, 0) + 2(0, 1).",
+            "follow_up": "What is the second coordinate?"
+          },
+          "reply": {
+            "valid": false,
+            "reason": "The first coordinate of (5, 2) in the standard basis is 5, not the difference of its entries."
+          }
+        }
+      ]
+    }
+  },
+  "error": [
+    {
+      "1": {
+        "turn": 1,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.7",
+        "variant": 0,
+        "student": "The statement is true. Since U is closed under addition and negation, adding or negating a vector finitely many times gives all its real multiples. So it is closed under scalar multiplication.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Setter",
+          "Reviewer",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "incorrect",
+        "feedback": "Finite addition and negation give integer multiples, not arbitrary real multiples. Thus closure under scalar multiplication has not been established. Animation label: Integer multiples vs. real multiples.",
+        "follow_up": "What set of vectors in $\\mathbb{R}^2$ might test this gap?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.7",
+          "Director · Choose an action → grade proof",
+          "Setter · Prepare reference solution",
+          "Reviewer · Review reference solution → pass",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Recorded the first attempt",
+          "Mistake count · 1 → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade",
+          "occurrence": 1,
+          "method": "coach"
+        },
+        "level": "medium",
+        "question": "Prove or give a counterexample: If 𝑈 is a nonempty subset of 𝐑^2 such that\n𝑈 is closed under addition and under taking additive inverses (meaning\n−𝑢∈𝑈 whenever 𝑢∈𝑈), then 𝑈 is a subspace of 𝐑^2.",
+        "first": true,
+        "assisted": false
+      },
+      "2": {
+        "turn": 2,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.7",
+        "variant": 0,
+        "student": "Here is my proof again. I can form every integer multiple using addition and additive inverses. That covers arbitrary real multiples, so U is a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "incorrect",
+        "feedback": "The first faulty implication is that integer multiples exhaust real multiples. Repeated addition and negation produce integer coefficients, but scalar closure requires every real coefficient.",
+        "follow_up": "Why does producing $nu$ for every integer $n$ not establish that $au$ belongs for every real $a$?",
+        "example": "Analogy: in $\\mathbb{R}$, the integers contain $1$ and are closed under addition and negation. But multiplying $1$ by the real scalar $\\frac12$ gives $\\frac12\\notin\\mathbb{Z}$. So integer-multiple closure alone does not establish real-scalar closure.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.7",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 2 → example",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 1,
+          "occurrence": 2,
+          "method": "example"
+        },
+        "level": "medium",
+        "question": "Prove or give a counterexample: If 𝑈 is a nonempty subset of 𝐑^2 such that\n𝑈 is closed under addition and under taking additive inverses (meaning\n−𝑢∈𝑈 whenever 𝑢∈𝑈), then 𝑈 is a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": false
+      },
+      "same": {
+        "turn": 3,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.7",
+        "variant": 0,
+        "student": "U is a subspace. Repeated sums and changes of sign let me scale each vector by any real number.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer",
+          "Setter",
+          "Reviewer",
+          "Setter",
+          "Reviewer"
+        ],
+        "verdict": "incorrect",
+        "feedback": "The faulty step is treating integer scaling as if it covered every real scalar. Repeated addition and sign changes only justify integer multiples; scalar closure requires a separate argument for arbitrary real scalars.",
+        "follow_up": "Why doesn’t producing $nu$ for every integer $n$ show that $au\\in U$ for every real $a$?",
+        "example": "Analogy: start with the number $1$. Adding copies of it or changing its sign gives integer multiples such as $3$ and $-2$, but not $\frac12$. The decisive check is that $\frac12$ is not an integer multiple of $1$.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.7",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 3 → example and warm-up",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass",
+          "Setter · Prepare warm-up",
+          "Reviewer · Review warm-up → revise",
+          "Setter · Revise warm-up",
+          "Reviewer · Review warm-up → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 2,
+          "occurrence": 3,
+          "method": "practice"
+        },
+        "level": "medium",
+        "question": "Prove or give a counterexample: If 𝑈 is a nonempty subset of 𝐑^2 such that\n𝑈 is closed under addition and under taking additive inverses (meaning\n−𝑢∈𝑈 whenever 𝑢∈𝑈), then 𝑈 is a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": false,
+        "drill": {
+          "variant": 1,
+          "question": "Animation label: Integer vs. real multiples. Starting at $0$, can whole-number steps of length $4$ land exactly on $6$? Follow-up: What does this tell you about whole-number steps?"
+        },
+        "reference": "No. Whole-number steps of length $4$ land at integer multiples of $4$, and $6$ is not one of them."
+      },
+      "other": {
+        "turn": 3,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.7",
+        "variant": 0,
+        "student": "Here is a counterexample. Take the union of the coordinate axes. It is closed under addition and negation, but it is not a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Coach"
+        ],
+        "verdict": "incorrect",
+        "feedback": "The proposed set fails the addition condition: $(1,0)+(0,1)=(1,1)$, which is not on either coordinate axis. Animation label: Adding across axes.",
+        "follow_up": "Can you find a set closed under both addition and additive inverses?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.7",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 1 → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade",
+          "occurrence": 1,
+          "method": "coach"
+        },
+        "level": "medium",
+        "question": "Prove or give a counterexample: If 𝑈 is a nonempty subset of 𝐑^2 such that\n𝑈 is closed under addition and under taking additive inverses (meaning\n−𝑢∈𝑈 whenever 𝑢∈𝑈), then 𝑈 is a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": false
+      }
+    },
+    {
+      "1": {
+        "turn": 1,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.7",
+        "variant": 0,
+        "student": "The statement is true. Since U is closed under addition and negation, adding or negating a vector finitely many times gives all its real multiples. So it is closed under scalar multiplication.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Setter",
+          "Reviewer",
+          "Setter",
+          "Reviewer",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "incorrect",
+        "feedback": "The gap is the claim that finitely many additions and negations produce every real multiple: these operations establish integer multiples, not arbitrary real multiples.",
+        "follow_up": "What additional closure condition must a subspace satisfy?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.7",
+          "Director · Choose an action → grade proof",
+          "Setter · Prepare reference solution",
+          "Reviewer · Review reference solution → revise",
+          "Setter · Revise reference solution",
+          "Reviewer · Review reference solution → pass",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Recorded the first attempt",
+          "Mistake count · 1 → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade",
+          "occurrence": 1,
+          "method": "coach"
+        },
+        "level": "medium",
+        "question": "Prove or give a counterexample: If 𝑈 is a nonempty subset of 𝐑^2 such that\n𝑈 is closed under addition and under taking additive inverses (meaning\n−𝑢∈𝑈 whenever 𝑢∈𝑈), then 𝑈 is a subspace of 𝐑^2.",
+        "first": true,
+        "assisted": false
+      },
+      "2": {
+        "turn": 2,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.7",
+        "variant": 0,
+        "student": "Here is my proof again. I can form every integer multiple using addition and additive inverses. That covers arbitrary real multiples, so U is a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "incorrect",
+        "feedback": "The first faulty step is treating integer multiples as if they included every real multiple. Repeated addition and negation only justify integer coefficients; scalar closure needs a separate argument.",
+        "follow_up": "What kind of scalar multiples do addition and negation establish?",
+        "example": "Analogy in one dimension: starting with $1$, repeated addition and negation give $3(1)=3$ and $-2(1)=-2$. They do not produce $\\tfrac12(1)=\\tfrac12$ by finitely many such operations. This isolates the gap in your proof.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.7",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 2 → example",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 1,
+          "occurrence": 2,
+          "method": "example"
+        },
+        "level": "medium",
+        "question": "Prove or give a counterexample: If 𝑈 is a nonempty subset of 𝐑^2 such that\n𝑈 is closed under addition and under taking additive inverses (meaning\n−𝑢∈𝑈 whenever 𝑢∈𝑈), then 𝑈 is a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": false
+      },
+      "other": {
+        "turn": 3,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.7",
+        "variant": 0,
+        "student": "Here is a counterexample. Take the union of the coordinate axes. It is closed under addition and negation, but it is not a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Coach"
+        ],
+        "verdict": "incorrect",
+        "feedback": "Your proposed set fails the required closure under addition: $(1,0)$ and $(0,1)$ lie on the coordinate axes, but their sum $(1,1)$ does not. So it is not a counterexample satisfying the hypotheses.",
+        "follow_up": "What does this show about the set’s closure under addition?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.7",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 1 → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade",
+          "occurrence": 1,
+          "method": "coach"
+        },
+        "level": "medium",
+        "question": "Prove or give a counterexample: If 𝑈 is a nonempty subset of 𝐑^2 such that\n𝑈 is closed under addition and under taking additive inverses (meaning\n−𝑢∈𝑈 whenever 𝑢∈𝑈), then 𝑈 is a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": false
+      },
+      "same": {
+        "turn": 3,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.7",
+        "variant": 0,
+        "student": "U is a subspace. Repeated sums and changes of sign let me scale each vector by any real number.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer",
+          "Setter",
+          "Reviewer"
+        ],
+        "verdict": "incorrect",
+        "feedback": "The faulty implication is from integer multiples to all real multiples. Repeated addition and negation justify only integer coefficients; they do not establish closure under arbitrary real scalar multiplication.",
+        "follow_up": "What coefficients do repeated addition and negation establish?",
+        "example": "Analogy: starting with $1$, repeated addition and negation produce integers. For instance, $1+1+1=3$, but no finite repetition or sign change gives $\\tfrac12$. The missing step is closure under every real scalar.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.7",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 3 → example and warm-up",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass",
+          "Setter · Prepare warm-up",
+          "Reviewer · Review warm-up → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 2,
+          "occurrence": 3,
+          "method": "practice"
+        },
+        "level": "medium",
+        "question": "Prove or give a counterexample: If 𝑈 is a nonempty subset of 𝐑^2 such that\n𝑈 is closed under addition and under taking additive inverses (meaning\n−𝑢∈𝑈 whenever 𝑢∈𝑈), then 𝑈 is a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": false,
+        "drill": {
+          "variant": 1,
+          "question": "Can an integer multiple of $4$ equal $6$?"
+        },
+        "reference": "If $4k=6$, then $k=\\frac{3}{2}$, which is not an integer. So no integer multiple of $4$ equals $6$."
+      }
+    },
+    {
+      "1": {
+        "turn": 1,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.7",
+        "variant": 0,
+        "student": "The statement is true. Since U is closed under addition and negation, adding or negating a vector finitely many times gives all its real multiples. So it is closed under scalar multiplication.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Setter",
+          "Reviewer",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "incorrect",
+        "feedback": "The gap is the claim that finitely many additions and negations produce all real multiples; they only justify integer multiples. The hypotheses do not establish closure under arbitrary real scalars.",
+        "follow_up": "What scalars can you obtain from repeated addition and negation?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.7",
+          "Director · Choose an action → grade proof",
+          "Setter · Prepare reference solution",
+          "Reviewer · Review reference solution → pass",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Recorded the first attempt",
+          "Mistake count · 1 → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade",
+          "occurrence": 1,
+          "method": "coach"
+        },
+        "level": "medium",
+        "question": "Prove or give a counterexample: If 𝑈 is a nonempty subset of 𝐑^2 such that\n𝑈 is closed under addition and under taking additive inverses (meaning\n−𝑢∈𝑈 whenever 𝑢∈𝑈), then 𝑈 is a subspace of 𝐑^2.",
+        "first": true,
+        "assisted": false
+      },
+      "2": {
+        "turn": 2,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.7",
+        "variant": 0,
+        "student": "Here is my proof again. I can form every integer multiple using addition and additive inverses. That covers arbitrary real multiples, so U is a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "incorrect",
+        "feedback": "Repeated addition and additive inverses establish closure under integer multiples only. To verify scalar closure, the argument must also handle every real scalar, including nonintegers.",
+        "follow_up": "Which scalar in the example exposes the gap?",
+        "example": "Smaller analogy: in $\\mathbb{R}$, the integers are closed under addition and additive inverses. But $1\\in\\mathbb{Z}$ while $\\frac12\\cdot 1=\\frac12\\notin\\mathbb{Z}$. So those two operations alone do not justify multiplying by every real number.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.7",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 2 → example",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass",
+          "Profile · Updated Background"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 1,
+          "occurrence": 2,
+          "method": "example"
+        },
+        "level": "medium",
+        "question": "Prove or give a counterexample: If 𝑈 is a nonempty subset of 𝐑^2 such that\n𝑈 is closed under addition and under taking additive inverses (meaning\n−𝑢∈𝑈 whenever 𝑢∈𝑈), then 𝑈 is a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": false
+      },
+      "same": {
+        "turn": 3,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.7",
+        "variant": 0,
+        "student": "U is a subspace. Repeated sums and changes of sign let me scale each vector by any real number.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer",
+          "Setter",
+          "Reviewer"
+        ],
+        "verdict": "incorrect",
+        "feedback": "Repeated addition and sign changes only justify integer multiples. For the scalar $\\frac12$, that reasoning does not provide closure; scalar multiplication by every real number must be checked.",
+        "follow_up": "What kind of scalar is not covered by repeated addition and sign changes?",
+        "example": "Take $v=(2,0)$. Its integer multiples come from repeated addition and negation, but scaling by $\\frac12$ gives $\\frac12v=(1,0)$, which is not an integer multiple of $v$. This illustrates the gap without making any claim about whether either vector belongs to $U$.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.7",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 3 → example and warm-up",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass",
+          "Setter · Prepare warm-up",
+          "Reviewer · Review warm-up → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 2,
+          "occurrence": 3,
+          "method": "practice"
+        },
+        "level": "medium",
+        "question": "Prove or give a counterexample: If 𝑈 is a nonempty subset of 𝐑^2 such that\n𝑈 is closed under addition and under taking additive inverses (meaning\n−𝑢∈𝑈 whenever 𝑢∈𝑈), then 𝑈 is a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": false,
+        "drill": {
+          "variant": 1,
+          "question": "Starting at $0$, move in steps of length $4$ forward or backward. Can whole-number steps land exactly on $6$? Animation labels: “Take whole-number steps”; “Check the target.”"
+        },
+        "reference": "No. After $n$ whole-number steps, the position is $4n$ for some integer $n$. Reaching $6$ would require $4n=6$, so $n=\\frac{3}{2}$, which is not an integer. Follow-up: What kind of step count would reach $6$?"
+      },
+      "other": {
+        "turn": 3,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.7",
+        "variant": 0,
+        "student": "Here is a counterexample. Take the union of the coordinate axes. It is closed under addition and negation, but it is not a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Coach"
+        ],
+        "verdict": "incorrect",
+        "feedback": "The proposed union does not satisfy the required addition-closure condition, so it cannot serve as the claimed counterexample. Animation labels: “Test addition”; “Check scalar closure.”",
+        "follow_up": "Which two vectors on the axes could you add to test this condition?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.7",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 1 → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade",
+          "occurrence": 1,
+          "method": "coach"
+        },
+        "level": "medium",
+        "question": "Prove or give a counterexample: If 𝑈 is a nonempty subset of 𝐑^2 such that\n𝑈 is closed under addition and under taking additive inverses (meaning\n−𝑢∈𝑈 whenever 𝑢∈𝑈), then 𝑈 is a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": false
+      }
+    }
+  ],
+  "proof": [
+    {
+      "1": {
+        "turn": 1,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I'm stuck. Can I get a hint?",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "Hint: Consider a union of two distinct lines through the origin. Scalar multiplication keeps each line in itself; choose the lines so some sum of vectors from them falls outside the union.",
+        "follow_up": "What two directions could you use?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      },
+      "2": {
+        "turn": 2,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Does it have to be made up of lines through the origin?",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "No. Lines through the origin are just one possible approach; your example only needs to satisfy the two stated conditions.",
+        "follow_up": "What other kind of set might stay unchanged under scalar multiplication?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      },
+      "3": {
+        "turn": 3,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I get it. It's the union of two lines.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Setter",
+          "Reviewer",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "partial",
+        "feedback": "The union idea is promising, but you haven’t specified which two lines. Your example also needs to show that some sum of vectors in the union falls outside it.",
+        "follow_up": "Which two directions could make that happen?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Setter · Prepare reference solution",
+          "Reviewer · Review reference solution → pass",
+          "Grader · Check the proof against the rubric → Partial",
+          "Recorded the first attempt",
+          "Mistake count · 1 → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade",
+          "occurrence": 1,
+          "method": "coach"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": true,
+        "assisted": true
+      },
+      "valid": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Take the union of y = x and y = -x. It contains zero. Any real multiple stays on the same line. But (1,1) and (1,-1) add to (2,0), which lies outside the union. So it is not a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "correct",
+        "feedback": "Correct: scalar multiplication preserves each line, while $(1,1)+(1,-1)=(2,0)$ lies on neither. Animation label: Two axes; their sum lands off both axes.",
+        "follow_up": "Can you construct a similar example using two different lines through the origin?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Correct",
+          "Saved the revision and kept the first score",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "invalid": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Take the union of y = x and y = -x. It contains zero. Any real multiple stays on the same line. But (1,1) and (-1,-1) add to (0,0), which lies outside the union. So it is not a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "partial",
+        "feedback": "The faulty step is treating a sum that lands inside the set as evidence that addition closure fails. To show failure, you need a pair whose sum lands outside; one pair landing inside does not settle the condition.",
+        "follow_up": "What must be true of a pair’s sum to witness failure of addition closure?",
+        "example": "Smaller analogy: let $S=\\{0,1\\}\\subset\\mathbb{R}$. The sum $0+0=0$ stays in $S$, but $1+1=2\\notin S$. The second pair is the witness that addition closure fails.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Partial",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 2 → example",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 3,
+          "occurrence": 2,
+          "method": "example"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "precise": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I mean the union of two distinct lines through the origin.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "partial",
+        "feedback": "Having two points in a set does not guarantee their sum stays in it. For your union idea, the key is to choose one point from each line and check whether their sum belongs to either line.",
+        "follow_up": "What points from your two lines could you add to test closure under addition?",
+        "example": "Smaller analogy: in $S=\\{1,2\\}\\subset\\mathbb{R}$, both $1$ and $2$ are in $S$, but $1+2=3\\notin S$. This illustrates the addition check; it is not an example for the exercise.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Partial",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 2 → example",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 3,
+          "occurrence": 2,
+          "method": "example"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "informal": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I mean the two coordinate axes together. Scaling keeps you on your axis, but adding a step to the right and a step up takes you off both axes.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "correct",
+        "feedback": "The union of the two coordinate axes is closed under scalar multiplication, while a rightward vector plus an upward vector lies off both axes. Animation label: Two axes; their sum lands off both axes.",
+        "follow_up": "Can you name two specific vectors on the axes whose sum is off both axes?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Correct",
+          "Saved the revision and kept the first score",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      }
+    },
+    {
+      "1": {
+        "turn": 1,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I'm stuck. Can I get a hint?",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "Since $U$ is nonempty and closed under scalar multiplication, it must contain $0$. To fail being a subspace, it can fail closure under addition.",
+        "follow_up": "What kind of subset could contain $0$ but not contain every sum of its vectors?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      },
+      "2": {
+        "turn": 2,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Does it have to be made up of lines through the origin?",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "No. Closure under scalar multiplication requires that every scalar multiple of each vector in $U$ also lies in $U$, but it does not require $U$ to be a union of lines. The set must contain $0$; to fail being a subspace, it can fail closure under addition.",
+        "follow_up": "What simple subset contains $0$ and is closed under scalar multiplication, but might fail closure under addition?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      },
+      "3": {
+        "turn": 3,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I get it. It's the union of two lines.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Setter",
+          "Reviewer",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "partial",
+        "feedback": "A union of two lines through the origin is closed under scalar multiplication. But you have not shown that addition fails for your chosen union. Which two vectors in it could you test?",
+        "follow_up": "What should their sum reveal?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Setter · Prepare reference solution",
+          "Reviewer · Review reference solution → pass",
+          "Grader · Check the proof against the rubric → Partial",
+          "Recorded the first attempt",
+          "Mistake count · 1 → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade",
+          "occurrence": 1,
+          "method": "coach"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": true,
+        "assisted": true
+      },
+      "informal": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I mean the two coordinate axes together. Scaling keeps you on your axis, but adding a step to the right and a step up takes you off both axes.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "correct",
+        "feedback": "Correct: the union of the coordinate axes is closed under scalar multiplication, while $(1,0)+(0,1)=(1,1)$ is outside it, so it is not a subspace.",
+        "follow_up": "Can you describe another scalar-multiplication-closed subset that is not a subspace?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Correct",
+          "Saved the revision and kept the first score",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "precise": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I mean the union of two distinct lines through the origin.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Reviewer",
+          "Coach"
+        ],
+        "verdict": "question",
+        "feedback": "Yes. The union of two distinct lines through the origin is nonempty and closed under scalar multiplication. To finish, verify that it fails closure under addition.",
+        "follow_up": "Which vectors, one from each line, could you add to test this?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → step check",
+          "Reviewer · Check the proposed step → pass",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "check"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      },
+      "invalid": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Take the union of y = x and y = -x. It contains zero. Any real multiple stays on the same line. But (1,1) and (-1,-1) add to (0,0), which lies outside the union. So it is not a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "incorrect",
+        "feedback": "A sum landing inside the set only checks that particular pair; it does not establish closure under addition. To show closure fails, you need two members whose sum is outside. Your chosen pair sums to a member, so it does not witness failure.",
+        "follow_up": "Can you choose a different pair of vectors from your proposed union whose sum is outside it?",
+        "example": "Smaller analogy: let $S=\\{0,1,-1\\}$. Although $1+(-1)=0\\in S$, another pair gives $1+1=2\\notin S$. The decisive check is the second sum: both inputs are in $S$, but their sum is not.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 2 → example",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 3,
+          "occurrence": 2,
+          "method": "example"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "valid": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Take the union of y = x and y = -x. It contains zero. Any real multiple stays on the same line. But (1,1) and (1,-1) add to (2,0), which lies outside the union. So it is not a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "correct",
+        "feedback": "Your chosen union is closed under scalar multiplication, while $(1,1)+(1,-1)=(2,0)$ lies outside it, so it fails closure under addition.",
+        "follow_up": "Can you construct a similar example in $\\mathbb{R}^3$?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Correct",
+          "Saved the revision and kept the first score",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      }
+    },
+    {
+      "1": {
+        "turn": 1,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I'm stuck. Can I get a hint?",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "A nonempty set closed under scalar multiplication must contain $0$. Look for a set containing every scalar multiple of one nonzero vector, but not closed under addition.",
+        "follow_up": "What two vectors in your set could have a sum outside it?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      },
+      "2": {
+        "turn": 2,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Does it have to be made up of lines through the origin?",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "Yes: any nonempty set closed under scalar multiplication is a union of lines through the origin (possibly just the origin). But it need not be closed under addition.",
+        "follow_up": "What happens when you add vectors from two different lines?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      },
+      "3": {
+        "turn": 3,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I get it. It's the union of two lines.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Setter",
+          "Reviewer",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "partial",
+        "feedback": "“The union of two lines” is not specific enough yet; you still need to identify the lines and check that a sum of vectors from them can fall outside the set.",
+        "follow_up": "Which two distinct lines could you choose, and what vectors on them would you add?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Setter · Prepare reference solution",
+          "Reviewer · Review reference solution → pass",
+          "Grader · Check the proof against the rubric → Partial",
+          "Recorded the first attempt",
+          "Mistake count · 1 → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade",
+          "occurrence": 1,
+          "method": "coach"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": true,
+        "assisted": true
+      },
+      "valid": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Take the union of y = x and y = -x. It contains zero. Any real multiple stays on the same line. But (1,1) and (1,-1) add to (2,0), which lies outside the union. So it is not a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "correct",
+        "feedback": "Your union of $y=x$ and $y=-x$ contains $0$ and is closed under scalar multiplication. The sum $(1,1)+(1,-1)=(2,0)$ lies on neither line, so addition closure fails.",
+        "follow_up": "What property would make this union a subspace?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Correct",
+          "Saved the revision and kept the first score",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "invalid": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Take the union of y = x and y = -x. It contains zero. Any real multiple stays on the same line. But (1,1) and (-1,-1) add to (0,0), which lies outside the union. So it is not a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "incorrect",
+        "feedback": "Your proposed sum is $0$, and $0$ belongs to your set. So this pair does not witness failure of addition closure. To show a set is not closed under addition, you need two members whose sum is outside it.",
+        "follow_up": "What feature must the sum of your chosen pair have to show failure of addition closure?",
+        "example": "One-dimensional analogy: for $S=[0,1]$, both $0.75$ and $0.75$ are in $S$, but $0.75+0.75=1.5\\notin S$. That pair decisively shows addition closure fails.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 2 → example",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 3,
+          "occurrence": 2,
+          "method": "example"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "precise": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I mean the union of two distinct lines through the origin.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "partial",
+        "feedback": "Naming a union describes its shape, but does not show that addition can leave it. Specify two members and check their sum. The same proof habit is easy to see with numbers.",
+        "follow_up": "What two members and sum would serve as your witness?",
+        "example": "Smaller analogy: let $S=\\{-1,1\\}$. Both $1$ and $1$ belong to $S$, but $1+1=2\\notin S$. The specific witness—not just the description of $S$—shows addition fails.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Partial",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 2 → example",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 3,
+          "occurrence": 2,
+          "method": "example"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "informal": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I mean the two coordinate axes together. Scaling keeps you on your axis, but adding a step to the right and a step up takes you off both axes.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "correct",
+        "feedback": "The union of the two coordinate axes is closed under scalar multiplication. Your vectors $(1,0)$ and $(0,1)$ add to $(1,1)$, which is outside the set, so it is not a subspace.",
+        "follow_up": "Can you find a similar example in $\\mathbb{R}^3$?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Correct",
+          "Saved the revision and kept the first score",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      }
+    },
+    {
+      "1": {
+        "turn": 1,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I'm stuck. Can I get a hint?",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "A line through the origin is closed under scalar multiplication. Consider combining two such lines and check what happens when you add vectors from different lines.",
+        "follow_up": "Which subspace condition might fail?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      },
+      "2": {
+        "turn": 2,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Does it have to be made up of lines through the origin?",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "Yes, it must be a union of lines through the origin (possibly just the origin), though it need not be a single line. What happens when you add vectors from two different lines?",
+        "follow_up": "Could that sum leave the union?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      },
+      "3": {
+        "turn": 3,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I get it. It's the union of two lines.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Setter",
+          "Reviewer",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "partial",
+        "feedback": "A union of two distinct lines through the origin is a promising choice, but you have not yet verified scalar-multiplication closure or shown that addition can fail.",
+        "follow_up": "How could you test both conditions using vectors from the lines?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Setter · Prepare reference solution",
+          "Reviewer · Review reference solution → pass",
+          "Grader · Check the proof against the rubric → Partial",
+          "Recorded the first attempt",
+          "Mistake count · 1 → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade",
+          "occurrence": 1,
+          "method": "coach"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": true,
+        "assisted": true
+      },
+      "informal": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I mean the two coordinate axes together. Scaling keeps you on your axis, but adding a step to the right and a step up takes you off both axes.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "correct",
+        "feedback": "The two coordinate axes form a nonempty set closed under scalar multiplication. Since $(1,0)+(0,1)=(1,1)$ lies off both axes, the set is not closed under addition.",
+        "follow_up": "What changes if you take just one coordinate axis?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Correct",
+          "Saved the revision and kept the first score",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "precise": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I mean the union of two distinct lines through the origin.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "partial",
+        "feedback": "Belonging to one of two pieces separately does not ensure their sum stays in either piece. Test a sum using one element from each piece.",
+        "follow_up": "How could you choose one vector from each line and check whether their sum lies on either line?",
+        "example": "For a smaller analogy, let $A=\\{0,2\\}$ and $B=\\{0,3\\}$. Although $2\\in A$ and $3\\in B$, their sum $2+3=5$ is not in $A\\cup B$.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Partial",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 2 → example",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 3,
+          "occurrence": 2,
+          "method": "example"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "invalid": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Take the union of y = x and y = -x. It contains zero. Any real multiple stays on the same line. But (1,1) and (-1,-1) add to (0,0), which lies outside the union. So it is not a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "partial",
+        "feedback": "Your calculation uses two vectors from the same line, so it only checks one kind of addition. To test closure of a union, also check sums using one vector from each line.",
+        "follow_up": "Can you choose one vector from each line and check whether their sum belongs to the union?",
+        "example": "Smaller analogy: for $A=\\{0,1\\}\\subset\\mathbb{R}$, checking $0+1=1\\in A$ does not prove addition closure; the valid test $1+1=2\\notin A$ shows failure. Likewise, your addition test needs a pair drawn from different lines.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Partial",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 2 → example",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 3,
+          "occurrence": 2,
+          "method": "example"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "valid": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Take the union of y = x and y = -x. It contains zero. Any real multiple stays on the same line. But (1,1) and (1,-1) add to (2,0), which lies outside the union. So it is not a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "correct",
+        "feedback": "Your example works: the union of $y=x$ and $y=-x$ is closed under scalar multiplication, but $(1,1)+(1,-1)=(2,0)$ is outside it, so addition closure fails. Animation: two lines, then a sum outside.",
+        "follow_up": "Can you describe another set with these same closure properties?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Correct",
+          "Saved the revision and kept the first score",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      }
+    },
+    {
+      "1": {
+        "turn": 1,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I'm stuck. Can I get a hint?",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "Hint: Since scalar closure already holds, focus on making addition fail. Consider a set formed from complete lines through the origin; can two vectors on different lines have a sum outside the set?",
+        "follow_up": "Which two lines might you choose?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      },
+      "2": {
+        "turn": 2,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Does it have to be made up of lines through the origin?",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "No. A union of lines through the origin is just one convenient way to ensure scalar-multiplication closure; other kinds of sets can work too.",
+        "follow_up": "Which subspace condition could fail while scalar-multiplication closure still holds?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      },
+      "3": {
+        "turn": 3,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I get it. It's the union of two lines.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Setter",
+          "Reviewer",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "partial",
+        "feedback": "You have the right construction idea, but the example is not yet specified: name the two distinct lines through the origin and show that adding suitable vectors from them leaves their union.",
+        "follow_up": "Which vectors, one from each line, could you add to test closure under addition?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Setter · Prepare reference solution",
+          "Reviewer · Review reference solution → pass",
+          "Grader · Check the proof against the rubric → Partial",
+          "Recorded the first attempt",
+          "Mistake count · 1 → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade",
+          "occurrence": 1,
+          "method": "coach"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": true,
+        "assisted": true
+      },
+      "valid": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Take the union of y = x and y = -x. It contains zero. Any real multiple stays on the same line. But (1,1) and (1,-1) add to (2,0), which lies outside the union. So it is not a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "correct",
+        "feedback": "Your example works: scalar multiples stay on the same line, while $(1,1)+(1,-1)=(2,0)$ lies outside the union, so addition closure fails.",
+        "follow_up": "Can you construct a different subset of $\\mathbb{R}^2$ with the same closure properties?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Correct",
+          "Saved the revision and kept the first score",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "invalid": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "Take the union of y = x and y = -x. It contains zero. Any real multiple stays on the same line. But (1,1) and (-1,-1) add to (0,0), which lies outside the union. So it is not a subspace.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "incorrect",
+        "feedback": "Your chosen vectors are opposites, so their sum is zero; that confirms this pair stays in the set, not that addition fails. A failure needs a different pair whose sum lies outside.",
+        "follow_up": "Why does a pair with sum outside the set disprove closure?",
+        "example": "Smaller analogy: for $S=\\{-1,0,1\\}$, the check $1+(-1)=0$ passes, but $1+1=2\\notin S$. One successful check cannot establish closure; one failing check can disprove it.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Incorrect",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 2 → example",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 3,
+          "occurrence": 2,
+          "method": "example"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "precise": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I mean the union of two distinct lines through the origin.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Director",
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "partial",
+        "feedback": "The union idea needs specific sets and a specific addition test. A smaller integer analogy shows how to make that test explicit; it is not a solution to the exercise.",
+        "follow_up": "What two specific vectors could you add to test your proposed union?",
+        "example": "Take the integers divisible by $2$ or by $3$. Both $2$ and $3$ belong, but their sum $5$ belongs to neither group. The decisive check is $5\\notin 2\\mathbb{Z}$ and $5\\notin 3\\mathbb{Z}$.",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Partial",
+          "Saved the revision and kept the first score",
+          "Director · Compare earlier mistakes",
+          "Mistake count · 2 → example",
+          "Tutor · Prepare targeted example",
+          "Reviewer · Review targeted example → pass"
+        ],
+        "route": {
+          "action": "grade",
+          "matched_turn": 3,
+          "occurrence": 2,
+          "method": "example"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      },
+      "informal": {
+        "turn": 4,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I mean the two coordinate axes together. Scaling keeps you on your axis, but adding a step to the right and a step up takes you off both axes.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Grader",
+          "Coach"
+        ],
+        "verdict": "correct",
+        "feedback": "Your example works: each coordinate axis is preserved by scalar multiplication, while $(1,0)+(0,1)=(1,1)$ is on neither axis. Animation: Two axes, then their sum.",
+        "follow_up": "Can you describe another union of two distinct lines through the origin with the same property?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → grade proof",
+          "Loaded the reviewed solution",
+          "Grader · Check the proof against the rubric → Correct",
+          "Saved the revision and kept the first score",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "grade"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2.",
+        "first": false,
+        "assisted": true
+      }
+    }
+  ],
+  "hint": [
+    {
+      "first": {
+        "turn": 1,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I'm stuck. Can I get a hint? Just tell me which condition to check without giving away the construction.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "Check whether $U$ is closed under addition; scalar-multiplication closure alone is not enough for a subspace.",
+        "follow_up": "What could you test about sums of elements of $U$?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      }
+    },
+    {
+      "first": {
+        "turn": 1,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I'm stuck. Can I get a hint? Just tell me which condition to check without giving away the construction.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "Check closure under addition: scalar-multiplication closure is already required, so which other subspace condition could fail?",
+        "follow_up": "What would it mean for two elements of $U$ to violate that condition?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      }
+    },
+    {
+      "first": {
+        "turn": 1,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I'm stuck. Can I get a hint? Just tell me which condition to check without giving away the construction.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "Check whether the set is closed under addition; scalar-multiplication closure alone does not ensure the subspace condition.",
+        "follow_up": "What would failure of addition closure look like?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      }
+    },
+    {
+      "first": {
+        "turn": 1,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I'm stuck. Can I get a hint? Just tell me which condition to check without giving away the construction.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "Check closure under addition: a subspace must be closed under both scalar multiplication and addition.",
+        "follow_up": "What kind of set could fail addition closure?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      }
+    },
+    {
+      "first": {
+        "turn": 1,
+        "page": 24,
+        "section": "1C",
+        "exercise": "1C.8",
+        "variant": 0,
+        "student": "I'm stuck. Can I get a hint? Just tell me which condition to check without giving away the construction.",
+        "kind": "submit",
+        "trace": [
+          "Director",
+          "Coach"
+        ],
+        "verdict": "hint",
+        "feedback": "Check whether $U$ is closed under addition; that is the subspace condition not already guaranteed by the prompt.",
+        "follow_up": "What would fail if two elements of $U$ are added?",
+        "example": "",
+        "related": [
+          "18"
+        ],
+        "steps": [
+          "LADR · pp. 24, 18 · Exercise 1C.8",
+          "Director · Choose an action → hint",
+          "Coach · Give feedback and a follow-up question"
+        ],
+        "route": {
+          "action": "hint"
+        },
+        "level": "medium",
+        "question": "Give an example of a nonempty subset 𝑈 of 𝐑^2 such that 𝑈 is closed under\nscalar multiplication, but 𝑈 is not a subspace of 𝐑^2."
+      }
+    }
+  ],
+  "svd": [
+    {
+      "reading": {
+        "turn": 1,
+        "page": 284,
+        "section": "7F",
+        "exercise": "",
+        "variant": 0,
+        "student": "How is SVD used in real life? Can you make an animation?",
+        "kind": "explain",
+        "trace": [
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "",
+        "feedback": "SVD separates a map into directions with different strengths. In real applications, keeping only the $k$ strongest directions gives a lower-dimensional approximation; the omitted error is controlled by the next singular value, $s_{k+1}$. This is used in data compression and denoising. Animation labels: “original map,” “keep strongest direction,” “discard weaker direction.”",
+        "follow_up": "Would you like to see how this same truncation compresses a small image?",
+        "example": "Take $T=\\begin{pmatrix}3&0\\\\0&1\\end{pmatrix}$ and keep $k=1$. Its singular values are $3,1$, so $T_1=\\begin{pmatrix}3&0\\\\0&0\\end{pmatrix}$. The decisive check is $\\|T-T_1\\|=\\left\\|\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}\\right\\|=1=s_2$: the second direction is discarded, with error $1$.",
+        "related": [],
+        "steps": [
+          "LADR · p. 284",
+          "Tutor · Prepare explanation and example",
+          "Reviewer · Review explanation and example → pass",
+          "Animation · Ready"
+        ],
+        "animation_js": "const t=Math.max(0,Math.min(1,t)); plane(320,160,65); label(-4.7,2.15,\"original map\", \"#222\"); label(-4.7,1.78,\"T(x,y) = (3x,y)\", \"#222\"); label(-4.7,-2.15,\"keep x-direction; discard y-direction\", \"#222\"); const a=arrow(0,0,1.15,0,\"#d22\"); const b=arrow(0,0,0,1,\"#2684d8\"); const c=arrow(0,0,0,0,\"#159447\"); const q=t<0.15?0:t<0.85?(t-0.15)/0.70:1; arrow(0,0,3,0,\"#d22\"); arrow(0,0,0,1,\"#2684d8\"); arrow(0,0,0,1-q,\"#159447\"); if(q<0.95) label(0.12,1.25,\"weaker direction\", \"#2684d8\"); else label(0.12,1.25,\"discarded\", \"#159447\"); label(3.15,0,\"kept\", \"#d22\");"
+      },
+      "playback": {
+        "version": "160.0.8195.19",
+        "running": false,
+        "frames": [],
+        "distinct": 0,
+        "status": "Animation unavailable. See the written example."
+      }
+    },
+    {
+      "reading": {
+        "turn": 1,
+        "page": 284,
+        "section": "7F",
+        "exercise": "",
+        "variant": 0,
+        "student": "How is SVD used in real life? Can you make an animation?",
+        "kind": "explain",
+        "trace": [
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "",
+        "feedback": "SVD separates a map into directions with different strengths. Keeping the $k$ strongest directions gives a rank-$k$ map; the largest discarded singular value, $s_{k+1}$, is the smallest possible operator-norm error among maps with range dimension at most $k$. This is useful for low-rank data compression and noise reduction. Animation: “Keep the strongest directions; discard the rest.”",
+        "follow_up": "Would you like an example of how this idea compresses an image?",
+        "example": "Consider $A=\\begin{pmatrix}3&0\\\\0&1\\end{pmatrix}$, whose singular values are $3$ and $1$. Keeping only the strongest direction gives $A_1=\\begin{pmatrix}3&0\\\\0&0\\end{pmatrix}$. The error is $A-A_1=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$, with operator norm $1$, equal to the discarded singular value.",
+        "related": [],
+        "steps": [
+          "LADR · p. 284",
+          "Tutor · Prepare explanation and example",
+          "Reviewer · Review explanation and example → pass",
+          "Animation · Ready"
+        ],
+        "animation_js": "plane(320,160,55); arrow(0,0,3,0,\"#1769aa\"); arrow(0,0,0,1,\"#dd4444\"); label(3.1,0,\"strength 3\",\"#1769aa\"); label(0.15,1.1,\"strength 1\",\"#dd4444\"); if(t<0.85){let q=Math.min(1,t/0.85); arrow(0,0,0,1-q,\"#dd4444\");} else {arrow(0,0,0,0,\"#dd4444\"); label(-2.8,-2.1,\"Keep the strongest direction\",\"#1769aa\");}"
+      },
+      "playback": {
+        "version": "160.0.8195.19",
+        "running": true,
+        "frames": [
+          0,
+          0.5,
+          1
+        ],
+        "distinct": 3,
+        "status": ""
+      }
+    },
+    {
+      "reading": {
+        "turn": 1,
+        "page": 284,
+        "section": "7F",
+        "exercise": "",
+        "variant": 0,
+        "student": "How is SVD used in real life? Can you make an animation?",
+        "kind": "explain",
+        "trace": [
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "",
+        "feedback": "SVD separates a transformation into directions scaled by singular values. In image compression, one keeps the strongest directions and discards weaker ones, reducing storage while controlling the largest possible error among approximations of the chosen rank. Here, rank means the dimension of the transformation’s range.",
+        "follow_up": "Why does dropping the weaker singular direction limit the error to $1$ in this example?",
+        "example": "Take $T=\\begin{pmatrix}3&0\\\\0&1\\end{pmatrix}$. Its singular values are $3,1$. Keeping only the strongest direction gives $T_1=\\begin{pmatrix}3&0\\\\0&0\\end{pmatrix}$. The difference is $T-T_1=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$, so $\\|T-T_1\\|=1$. The theorem says no rank-at-most-one approximation can have smaller operator-norm error.",
+        "related": [],
+        "steps": [
+          "LADR · p. 284",
+          "Tutor · Prepare explanation and example",
+          "Reviewer · Review explanation and example → pass",
+          "Animation · Ready"
+        ],
+        "animation_js": "plane(160,240,55); arrow(0,0,3,0,\"#1565c0\"); label(3.1,0,\"strong direction\",\"#1565c0\"); var q=1-Math.min(t/0.85,1); if(q>0.02){arrow(0,0,0,q,\"#d32f2f\"); label(0.12,q,\"weak direction\",\"#d32f2f\");} if(t>=0.85){label(-2.5,2.2,\"Rank-1 compression: weak direction removed\",\"#222\"); label(0.2,-0.45,\"error = 1\",\"#d32f2f\");}"
+      },
+      "playback": {
+        "version": "160.0.8195.19",
+        "running": true,
+        "frames": [
+          0,
+          0.5,
+          1
+        ],
+        "distinct": 3,
+        "status": ""
+      }
+    },
+    {
+      "reading": {
+        "turn": 1,
+        "page": 284,
+        "section": "7F",
+        "exercise": "",
+        "variant": 0,
+        "student": "How is SVD used in real life? Can you make an animation?",
+        "kind": "explain",
+        "trace": [
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "",
+        "feedback": "SVD separates a map into orthogonal directions with different strengths. For compression, keep the strongest $k$ directions and discard the rest. The theorem says this truncated map is the closest rank-at-most-$k$ map in operator norm; the error is the next singular value.",
+        "follow_up": "In this example, which input direction does $T_1$ discard?",
+        "example": "Take $T=\\begin{pmatrix}3&0\\\\0&1\\end{pmatrix}$ and keep $k=1$. Truncation gives $T_1=\\begin{pmatrix}3&0\\\\0&0\\end{pmatrix}$. The discarded direction has strength $1$, so $\\|T-T_1\\|=1$—the next singular value. This is the basic idea behind low-rank data or image compression.",
+        "related": [],
+        "steps": [
+          "LADR · p. 284",
+          "Tutor · Prepare explanation and example",
+          "Reviewer · Review explanation and example → pass",
+          "Animation · Ready"
+        ],
+        "animation_js": "const r=Math.min(1,Math.max(0,t/0.85)); plane(320,160,65); arrow(0,0,3,0,\"#1769aa\"); label(195,12,\"kept: strength 3\",\"#1769aa\"); arrow(0,0,0,1-r,\"#d1495b\"); if(r<0.98) label(8,1-r,\"discarded: \"+(1-r).toFixed(1),\"#d1495b\"); else label(8,0.2,\"discarded: 0\",\"#d1495b\");"
+      },
+      "playback": {
+        "version": "160.0.8195.19",
+        "running": true,
+        "frames": [
+          0,
+          0.5,
+          1
+        ],
+        "distinct": 3,
+        "status": ""
+      }
+    },
+    {
+      "reading": {
+        "turn": 1,
+        "page": 284,
+        "section": "7F",
+        "exercise": "",
+        "variant": 0,
+        "student": "How is SVD used in real life? Can you make an animation?",
+        "kind": "explain",
+        "trace": [
+          "Tutor",
+          "Reviewer"
+        ],
+        "verdict": "",
+        "feedback": "SVD separates a linear map into orthogonal directions, ranked by how strongly they are stretched. Keeping only the largest singular values gives a lower-rank map that best approximates the original in operator norm. This idea appears in image compression, noise reduction, and compact recommendation models.",
+        "follow_up": "Which singular direction is discarded first when making a rank-one approximation?",
+        "example": "Take $T=\\begin{pmatrix}5&0&0\\\\0&2&0\\\\0&0&0.5\\end{pmatrix}$. Keeping only the largest singular value gives $T_1=\\begin{pmatrix}5&0&0\\\\0&0&0\\\\0&0&0\\end{pmatrix}$. The discarded stretches are $2$ and $0.5$, so $\\|T-T_1\\|=2$, the next singular value.",
+        "related": [],
+        "steps": [
+          "LADR · p. 284",
+          "Tutor · Prepare explanation and example",
+          "Reviewer · Review explanation and example → pass",
+          "Animation · Ready"
+        ],
+        "animation_js": "plane(320,260,38);label(-7.8,7.3,\"SVD truncation: keep strongest direction\",\"#222\");var q=1-Math.min(1,Math.max(0,(t-0.85)/0.15));arrow(0,0,5,0,\"#1769aa\");label(5.2,0.2,\"5: kept\",\"#1769aa\");arrow(0,0,0,2*q,\"#d23b3b\");if(q>0.12)label(0.3,2*q,\"2: removed\",\"#d23b3b\");label(-7.8,-7.2,\"Second stretch fades to zero\",\"#222\");"
+      },
+      "playback": {
+        "version": "160.0.8195.19",
+        "running": true,
+        "frames": [
+          0,
+          0.5,
+          1
+        ],
+        "distinct": 2,
+        "status": ""
+      }
+    }
+  ]
+}

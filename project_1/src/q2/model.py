@@ -1,10 +1,11 @@
 """Load the text backbone of the post-trained multimodal checkpoint for text-only LoRA."""
+import json
+
 import torch
 from peft import LoraConfig, PeftModel, get_peft_model
 from safetensors import safe_open
 from transformers.models.qwen3_5 import modeling_qwen3_5 as q35
 
-import json
 from data import LOCAL, MODEL, REV
 
 
@@ -44,3 +45,12 @@ def load(adapter=None, train=False):
         net = get_peft_model(net, config)
     net.train(train)
     return net
+
+
+if __name__ == '__main__':
+    from huggingface_hub import snapshot_download
+
+    snapshot_download(MODEL, revision=REV, local_dir=LOCAL, allow_patterns=[
+        'config.json', 'tokenizer.json', 'tokenizer_config.json', 'chat_template.jinja',
+        'model.safetensors.index.json', 'model-*.safetensors',
+    ])
