@@ -30,3 +30,10 @@ assignment_1/q3_research/
 /project_1/slides/*.pdf
 /project_1/*_submission.zip
 /project_1/work/
+
+# Five-minute sharing handout, slide exports and embedded video copy
+/5-min-sharing/archive/sharing.pdf
+/5-min-sharing/*.pdf
+/5-min-sharing/demo-30s.mp4
+/5-min-sharing/~$*
+/5-min-sharing/.~lock.*#
