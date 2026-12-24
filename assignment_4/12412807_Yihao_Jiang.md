@@ -50,7 +50,33 @@ A useful follow-up would test whether smaller circuits actually help people pred
 
 ### Q1.2 Interpretation of slides
 
+It is presented in the files as `Q1.2_Weight-sparse_transformers.pptx`.
+
+It generally follow the framework of the paper. First method of training and pruning is introduced. Then the results are presented, along with analysis of the results. Then introduced some other experiments on casual analysis. And limitations are explained. Finally a takeaway is given.
+
+But it has its own logic. Figure 3 is put after main experiments. I found 3.3 very interesting but hard, and model almost omit it in the slides. It also made a takeaway. It has some trained design on making slides.
+
 ### Q1.3 Comments
+
+For the answer to the 10 questions, I found that, although GPT-6.3 Astra has improved on generating readable texts, it still lacks something:
+
+1. It will introduce some new words out of nowhere without defining them. This can be mitigated with a subagent revision, in my practice.
+2. It tries to cover every subtle point and make no mistakes. But I want to see the most important point showed, and I do not want to see the remaining part. They are just useless texts.
+3. It is not curious, or innovative. It just summarize facts, no new questions asked or fun facts found. This may be introduced with extra prompts.
+
+It has some good points, like it will summarize the logics correctly. This helped me when I read the paper myself, and ask it about some factual checks and explanations.
+
+The slides, has a BIG mistake in the first page: it used my name as the presenter. I do not know why. I just told it to solve Q1.2 and generate the slides in the prompt.
+
+The slides show a greenish theme, which seems to be the default visual design for GPT-6.3 Astra. It keeps using as many elements as it can in one page, I don't like it.
+
+As I said in Q1.2, it has its own logic and taste for making a presentation, which is not suiting my taste, i.e. it almost omits section 3.3 just to fit in the 10 page limit. To solve this problem, I always make a table of contents myself, and then ask Codex to make the slides for me.
+
+The slides also has some minor context confusions, but they are already mentioned in the comments for the answers to the 10 questions.
+
+I think, these problems are already beyond the model itself. My suggestion is that they require a harness to solve. For example, use prompts to check readability, pick out important details, and ask more questions. There are also some visual design problems, in the slides, that can be fixed with prompts.
+
+I think these are, partly preferences, partly the defensive nature of the GPT series. So maybe using prompts and harness to tailor the agent to each user's taste, will be the best option.
 
 ## Q2
 
