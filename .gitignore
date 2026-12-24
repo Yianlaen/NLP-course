@@ -24,6 +24,10 @@ assignment_1/q3_research/
 /assignment_3/data/dapo_math_en*.jsonl
 /assignment_3/outputs/
 
+# Assignment 4 handout and generated report
+/assignment_4/archive/assignment_4.pdf
+/assignment_4/12412807_Yihao_Jiang.pdf
+
 # Project 1 handout, generated submissions and local experiment files
 /project_1/archive/project_1.pdf
 /project_1/12412807_Yihao_Jiang.pdf
