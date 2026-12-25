@@ -80,24 +80,76 @@ I think these are, partly preferences, partly the defensive nature of the GPT se
 
 ## Q2
 
-### Application scenario and event
+I chose 3 news articles about a "cost-of-living" protest in France on Dec 19. Below are experiments ran by Codex, GPT-6.3 Astra Medium. GPT-6 Luna generated the article.
 
-### Three articles on the same event published within the past three months
+### News fusion experiment
 
-| Document | Title and link | Publisher | Publication date |
-| --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+Codex ran `src/q2/fetch_news.py` to download the reports and save their titles, dates, URLs and body paragraphs in `articles.json`. The word counts below exclude headlines, subheadings and bylines.
 
-### Proprietary model and fusion prompt
+| ID | Article | Publisher | Date | Words |
+| --- | --- | --- | --- | ---: |
+| D1 | [Small crowds in France defy bans on cost of living protests as 70,000 police are deployed](https://winnipeg.citynews.ca/2026/12/19/small-crowds-in-france-defy-bans-on-cost-of-living-protests-as-70000-police-are-deployed/) | Associated Press via CityNews | 2026-12-19 | 680 |
+| D2 | [Police and courts crack down on France’s pre-Christmas protests](https://www.theguardian.com/world/2026/dec/19/police-courts-crack-down-on-france-pre-christmas-protests) | The Guardian | 2026-12-19 | 664 |
+| D3 | [France: Hundreds arrested in cost-of-living protests](https://amp.dw.com/en/paris-protests-police-france/a-80266005) | Deutsche Welle | 2026-12-19 | 545 |
+
+Codex reran `src/q2/fuse.py` with the same three documents in the same order and removed the earlier length and paragraph-numbering instructions. The script sent the prompt below followed by each document’s source, date, title and body to `gpt-6-luna` in one OpenAI Responses API request. The model received no previous conversation, tools or additional system instructions. The latest response is in `response.json` and the original article is in `fusion.txt`. Only the headline’s Markdown heading level was adjusted for this report.
+
+### Fusion prompt
+
+> You are a news editor. Integrate the following three news articles about the same event into a single coherent English news article.
+>
+> Preserve important facts and relevant details, eliminate redundancy, and ensure that the resulting article is accurate and logically consistent.
+>
+> Use only the information provided in the three documents.
 
 ### Fused article
 
-### Analysis of omissions, factual errors, and hallucinations
+#### France deploys 70,000 police as cost-of-living protests defy bans
 
-| Paragraph | Issue | Evidence from the source articles |
+**PARIS, Dec. 19, 2026** — French authorities deployed 70,000 police officers and restricted demonstrations in city centres on Saturday, as protesters took to the streets over the cost of living and other grievances. Police used tear gas to disperse some gatherings, but officials said no major outbreak of looting or violence had occurred by Saturday evening.
+
+The Interior Ministry counted about 73,000 protesters nationwide, including 5,500 in Paris, a turnout lower than at earlier demonstrations. Officials gave differing arrest totals: ministry figures cited earlier put the number at 370, while Interior Minister Laurent Nuñez said later that police had arrested 662 people. Nuñez said officers would remain “extremely vigilant” overnight.
+
+Authorities banned marches in central areas of several cities, including Paris, citing fears of a repeat of the Oct. 17 unrest, when shops were looted and public buildings and cars were attacked. An administrative court upheld the ban on a planned march through central Paris, while authorities permitted a stationary rally in the eastern part of the city, away from major shopping areas.
+
+Small groups nevertheless gathered in Paris neighbourhoods including Montmartre and along the Canal Saint-Martin. Police surrounded some groups and used tear gas; officers also dispersed protesters with tear gas in Marseille, Lyon and Bordeaux. In Nantes, police used batons to push back demonstrators. In Marseille, Mayor Benoît Payan said several people had tried to loot and vandalize businesses and that municipal police and vehicles had been targeted.
+
+The government’s security operation included stepped-up checks at transport hubs, and shopkeepers boarded up windows ahead of one of the busiest shopping weekends before Christmas. President Emmanuel Macron convened a crisis security meeting on Friday. Authorities said some online calls for action had urged looting or attacks on public buildings; Nuñez described the tone of some messages as “insurrectionist.”
+
+The protests grew out of student demonstrations in September and October over school conditions and university reforms, and widened to include trade unions and other groups protesting rising living costs. The CGT union said the government should use public funds to meet social needs, support services and raise wages and pensions. Student groups said recent government measures—including changes to the university admissions platform and up to 4 billion euros in loans for school renovations—did not go far enough.
+
+The Yellow Vests movement, which emerged during protests against planned fuel-tax increases eight years ago, also joined the demonstrations. It called the ban on its planned Paris march a “declaration of war.” Union and student activists said they planned to continue their campaign after the holidays.
+
+The Oct. 17 violence caused damage to nearly 2,500 shops and businesses, according to chambers of commerce, and traders have warned of a damaging effect on sales during the Christmas season. Nuñez urged people to visit local businesses, while the head of the Mousquetaires/Intermarché supermarket group said retailers had hired private security because they could not rely on state protection alone.
+
+### Source checks by Codex
+
+The article has eight unnumbered body paragraphs. For the checks below, Codex counted paragraphs from 1, excluding the headline. The same convention applies to each source in `articles.json`.
+
+| Output paragraph | Finding | Evidence |
 | --- | --- | --- |
+| 1–2 | The model distinguished the number of officers from the number of protesters. | D1 ¶¶1, 4, D2 ¶¶2, 5, 9 and D3 ¶¶2–3 report 70,000 officers, 73,000 protesters nationwide and 5,500 protesters in Paris. |
+| 2 | The model retained both national arrest totals in chronological order. It omitted the separate Paris figure. | D1 ¶4 and D2 ¶2 give 370 arrests nationwide. D1 also reports 44 arrests in Paris. D3 ¶6 gives 662 nationwide at an evening press conference. |
+| 3–4 | The article describes the authorized rally and the separate gatherings but leaves out who opposed the authorized format. | D1 ¶11 reports that a few hundred people attended the stationary rally peacefully. D1 ¶15 says the CGT, student organizations and some Yellow Vest activists rejected that proposal. |
+| 4 | The account of police actions omits two cities. | D1 ¶3 also names Rennes and Montpellier among the cities where police used tear gas. D2 ¶10 confirms the separate use of batons in Nantes. |
+| 5 | The account of security measures omits a restriction specific to minors. | D3 ¶14 reports an 8 p.m. curfew for minors in Bordeaux. |
+| 6 | The article preserves the amount and form of the school funding but drops two student demands. | D1 ¶¶20–21 describe up to €4 billion in renovation loans. UNEF also sought higher grants and opposed selective university admissions. |
+| 7 | The final sentence broadens the attribution and turns a call for action into a stated plan. | D2 ¶12 quotes one student union activist calling for protests to continue after the holidays. D1 ¶21 says UNEF would keep campaigning, without specifying when. Neither establishes that several groups announced plans for that period. |
+| 8 | The damage estimate is correctly linked to October 17. | D2 ¶18 attributes the figure of nearly 2,500 damaged businesses to chambers of commerce. D2 ¶¶20–22 also support the contrasting views of the minister and the retail executive. |
+
+**Independent check of paragraph 2.** Codex checked [Ouest-France’s live coverage](https://www.ouest-france.fr/societe/manifestation/direct-manifestations-du-19-decembre-un-total-de-662-interpellations-en-france-annonce-laurent-nunez-90c87ac9-c15e-43d5-9335-ebc98875a123) separately from the model input. At 17:00 local time, authorities reported 370 arrests nationwide, including 44 in Paris. The minister later reported 662 nationwide. This confirms the sequence in the article. The exact time of the earlier count comes from the external check.
+
+### My comments
+
+LLMs evolve fast, I believe a year ago I will find many errors using a small cost-effective model. But now there are not factual errors in such model, and I trust GPT-6.3 Astra to do the checks for me.
+
+There are good things, like there are conflicting numbers. And the model did a good merge:
+
+> Officials gave differing arrest totals: ministry figures cited earlier put the number at 370, while Interior Minister Laurent Nuñez said later that police had arrested 662 people.
+
+But there are still problems, like it only retained specific comments from specific people. And the defensive nature of the GPT series, let it retain more official actions and loss reports, than critics against the government and comments from the protestors.
+
+It seems that the model's alignment, is also a big problem, as harmful as hallucination.
 
 ## Q3
 
